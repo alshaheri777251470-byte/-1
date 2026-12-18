@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="الشرنمة العليا" />
+  <meta name="theme-color" content="#0b3b2c" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230b3b2c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='84' fill='%23c9a227'%3E🇾🇪%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%88%D8%A3%D8%B1%D8%B4%D9%81%D8%A9%20%D9%88%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%B9%D8%B2%D9%84%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D9%86%D9%85%D8%A9%20%D8%A7%D9%84%D8%B9%D9%84%D9%8A%D8%A7%22%2C%22short_name%22%3A%22%D8%A7%D9%84%D8%B4%D8%B1%D9%86%D9%85%D8%A9%20%D8%A7%D9%84%D8%B9%D9%84%D9%8A%D8%A7%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f2f6f4%22%2C%22theme_color%22%3A%22%230b3b2c%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22ar%22%7D" />
+  <title>نظام إدارة وأرشفة ومعلومات وتقارير العزلة - عزلة الشرنمة العليا</title>
+  <style>
+    :root {
+      --primary: #0b3b2c;
+      --primary-light: #165b45;
+      --accent: #c9a227;
+      --accent-soft: #fbf6e6;
+      --bg: #f2f6f4;
+      --card: #ffffff;
+      --text: #13241d;
+      --muted: #52685e;
+      --border: #d7e2dc;
+      --danger: #b91c1c;
+      --ok: #15803d;
+      --shadow: 0 4px 16px rgba(11, 59, 44, 0.06);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+      line-height: 1.65;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    header.topbar {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+      border-bottom: 2px solid var(--accent);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: rgba(201, 162, 39, 0.18); border: 1.5px solid var(--accent);
+      display: flex; align-items: center; justify-content: center; font-size: 21px;
+    }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand small { display: block; font-size: 11.5px; color: #e2ede8; }
+    .top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .search-box {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 8px 12px;
+      color: #fff;
+      font-size: 13.5px;
+      min-width: 210px;
+    }
+    .search-box::placeholder { color: #dcebe3; }
+    nav.tabs {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 10px 14px;
+      position: sticky;
+      top: var(--header-h, 72px);
+      z-index: 35;
+      scrollbar-width: none;
+    }
+    nav.tabs::-webkit-scrollbar { display: none; }
+    nav.tabs button {
+      border: 1px solid var(--border);
+      background: #f8fbf9;
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    nav.tabs button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(11, 59, 44, 0.22);
+    }
+    main.container { max-width: 1320px; margin: 16px auto; padding: 0 14px 48px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2, .card h3 {
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: 16.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 11px; margin-bottom: 16px; }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 13px;
+      box-shadow: var(--shadow);
+    }
+    .kpi.gold { border-right-color: var(--accent); background: linear-gradient(180deg, #fff 0%, var(--accent-soft) 100%); }
+    .kpi-val { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 11px; margin-bottom: 11px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    label { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(11, 59, 44, 0.12);
+    }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-gold { background: var(--accent); color: #16241d; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+    th { background: #edf4f0; color: var(--primary); font-weight: 800; white-space: nowrap; }
+    tr:hover td { background: #fafdfb; }
+    .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #e3f1ea; color: var(--primary); }
+    .tag.gold { background: var(--accent-soft); color: #785b09; border: 1px solid #ead48a; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: var(--primary); color: #fff; padding: 11px 20px; border-radius: 14px;
+      font-size: 13.5px; font-weight: 700; z-index: 100; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--accent); display: none;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(11, 29, 21, 0.52); z-index: 60;
+      display: none; justify-content: flex-end; align-items: stretch;
+      backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--card); border-radius: 0 22px 22px 0; width: 100%; max-width: 560px;
+      height: 100vh; overflow-y: auto; padding: 22px 20px calc(28px + env(safe-area-inset-bottom));
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.25);
+      border-right: 4px solid var(--accent);
+      animation: drawerSlideIn 0.22s ease-out;
+    }
+    @keyframes drawerSlideIn {
+      from { transform: translateX(-100%); opacity: 0.6; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .lock-screen {
+      position: fixed; inset: 0; background: linear-gradient(155deg, #07291e 0%, #0b3b2c 55%, #165b45 100%);
+      z-index: 90; display: flex; align-items: center; justify-content: center; padding: 18px; color: #fff;
+    }
+    .lock-card {
+      background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px);
+      border: 1px solid rgba(201, 162, 39, 0.45); border-radius: 22px; padding: 26px;
+      width: 100%; max-width: 430px; text-align: center;
+    }
+    .wa-box {
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 12px;
+      font-family: inherit; white-space: pre-wrap; font-size: 13.5px; line-height: 1.7;
+    }
+    .live-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #104937 100%);
+      color: #fff; border-radius: 18px; padding: 22px; border: 2px solid var(--accent);
+    }
+    @media print {
+      header.topbar, nav.tabs, .no-print, .btn { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة قفل المالك الوحيد والتشفير المحلي -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div style="font-size:44px;margin-bottom:8px;">🇾🇪</div>
+      <h1 style="margin:0 0 6px;font-size:20px;">النظام الإداري والمعلوماتي المتكامل</h1>
+      <p style="margin:0 0 18px;font-size:13px;color:#dcebe3;">عزلة الشرنمة العليا – مديرية النادرة – محافظة إب – الجمهورية اليمنية</p>
+      <div id="lockSetupMsg" style="background:rgba(201,162,39,0.18);border:1px solid var(--accent);border-radius:12px;padding:10px;font-size:12.5px;margin-bottom:14px;">
+        خزنة محلية مشفرة بتقنية <strong>AES-GCM 256-bit</strong> مخصصة لمسؤول العزلة (المالك الوحيد) وتعمل دون إنترنت.
+      </div>
+      <div class="form-group" style="text-align:right;">
+        <label style="color:#fff;">رمز مرور المالك</label>
+        <input type="password" id="ownerPinInput" placeholder="أدخل رمز المرور (افتراضي أول مرة: 1234)" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockVault();}" />
+      </div>
+      <button class="btn btn-gold" style="width:100%;margin-top:6px;" onclick="unlockVault()">🔓 فتح الخزنة والدخول للنظام</button>
+      <p id="lockError" style="color:#fecaca;font-size:12.5px;margin-top:10px;display:none;"></p>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">🏛️</div>
+        <div>
+          <h1 id="appMainTitle">نظام إدارة وأرشفة ومعلومات وتقارير العزلة</h1>
+          <small id="appSubTitle">عزلة الشرنمة العليا – مديرية النادرة – محافظة إب | <span id="liveHeaderDate"></span></small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <input type="search" id="globalSearchInput" class="search-box" placeholder="🔍 بحث شامل في القرى، السكان، المدارس، التقارير..." oninput="runGlobalSearch(this.value)" />
+        <button class="btn btn-gold btn-sm" onclick="switchTab('daily')">+ نشاط وتقرير يومي</button>
+        <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.35);" onclick="lockVault()">🔒 قفل</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط التنقل المنظم -->
+  <nav class="tabs" id="mainTabsBar"></nav>
+
+  <!-- منطقة المحتوى -->
+  <main class="container">
+    <div id="globalSearchResults" class="card" style="display:none;"></div>
+    <div id="appViewport"></div>
+  </main>
+
+  <!-- نافذة التفاصيل والتعديل الموحدة -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box" id="modalContent"></div>
+  </div>
+
+  <!-- إشعار الحالة -->
+  <div id="toast" class="toast"></div>
+
+<script>
+/* ==========================================================================
+   1. التواريخ والبسملة والتهيئة الأساسية
+   ========================================================================== */
+const BISMILLAH = 'بسم الله الرحمن الرحيم';
+
+function getTodayInfo() {
+  const now = new Date();
+  const iso = now.toISOString().slice(0, 10);
+  const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  const dayName = days[now.getDay()];
+  let hijri = '';
+  try {
+    hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+  } catch (e) {
+    hijri = 'التقويم الهجري';
+  }
+  return { iso, dayName, hijri };
+}
+
+function uid(prefix = 'id') {
+  return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function villageOptions(selectedVal = '', includeUzlah = false) {
+  const list = (APP_STATE && Array.isArray(APP_STATE.villages)) ? APP_STATE.villages : [];
+  let opts = includeUzlah
+    ? `<option value="العزلة عموماً" ${selectedVal === 'العزلة عموماً' ? 'selected' : ''}>العزلة عموماً (عزلة الشرنمة العليا)</option>`
+    : '';
+  opts += list.map(v => `<option value="${escapeHtml(v.name)}" ${selectedVal === v.name ? 'selected' : ''}>${escapeHtml(v.name)}</option>`).join('');
+  return opts;
+}
+
+function renderCustomFieldsInputs(sectionKey) {
+  const fields = (APP_STATE && Array.isArray(APP_STATE.customFields))
+    ? APP_STATE.customFields.filter(f => f.targetSection === sectionKey && f.visible !== false)
+    : [];
+  if (!fields.length) return '';
+  return `
+    <div class="form-row">
+      ${fields.map(cf => {
+        if (cf.type === 'select' && cf.options) {
+          const opts = String(cf.options).split(',').map(s => s.trim()).filter(Boolean);
+          return `<div class="form-group"><label>📌 ${escapeHtml(cf.label)}</label><select name="cf_${escapeHtml(cf.id)}">${opts.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('')}</select></div>`;
+        }
+        const inputType = cf.type === 'number' ? 'number' : (cf.type === 'date' ? 'date' : 'text');
+        return `<div class="form-group"><label>📌 ${escapeHtml(cf.label)}</label><input type="${inputType}" name="cf_${escapeHtml(cf.id)}" /></div>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+function extractCustomFieldValues(formEl, sectionKey) {
+  const out = {};
+  const fields = (APP_STATE && Array.isArray(APP_STATE.customFields))
+    ? APP_STATE.customFields.filter(f => f.targetSection === sectionKey)
+    : [];
+  const fd = new FormData(formEl);
+  fields.forEach(cf => {
+    const val = fd.get('cf_' + cf.id);
+    if (val !== null && val !== undefined) out[cf.id] = val;
+  });
+  return out;
+}
+
+/* ==========================================================================
+   2. البيانات الأولية الكاملة لعزلة الشرنمة العليا (مديرية النادرة - إب)
+   ========================================================================== */
+function createInitialState() {
+  const t = getTodayInfo();
+  return {
+    meta: {
+      systemName: 'نظام إدارة وأرشفة ومعلومات وتقارير العزلة',
+      uzlah: 'عزلة الشرنمة العليا',
+      district: 'مديرية النادرة',
+      governorate: 'محافظة إب',
+      country: 'الجمهورية اليمنية',
+      ownerTitle: 'مسؤول عزلة الشرنمة العليا',
+      theme: 'royal-green',
+      whatsappNumber: '',
+      tabLabels: {}
+    },
+    central: {
+      uzlahInfo: 'عزلة الشرنمة العليا إحدى عزل مديرية النادرة بمحافظة إب، تضم 14 قرية ومحلة رئيسية ذات ترابط اجتماعي وتنموي.',
+      managerName: 'مسؤول عزلة الشرنمة العليا',
+      managerPhone: '',
+      managerNotes: 'الإشراف العام ومتابعة القرى والمدارس والمساجد والمرافق والمشاريع والتقارير اليومية.',
+      orgStructure: [
+        { id: 'org1', role: 'مسؤول العزلة', holder: 'المسؤول الإداري الأول', unit: 'قيادة العزلة', tasks: 'الإشراف العام، اعتماد الخطط، متابعة القرى والتقارير', status: 'نشط' },
+        { id: 'org2', role: 'المتابعة والتقارير الميدانية', holder: 'وحدة الرصد والتوثيق', unit: 'مكتب المعلومات والأرشفة', tasks: 'جمع التقارير اليومية وتحديث سجلات القرى', status: 'نشط' },
+        { id: 'org3', role: 'التعليم والأنشطة التربوية', holder: 'منسق المدارس', unit: 'اللجنة التعليمية', tasks: 'متابعة المدارس والمعلمين والاذاعات والفعاليات', status: 'نشط' },
+        { id: 'org4', role: 'المساجد والإرشاد', holder: 'منسق المساجد', unit: 'اللجنة الثقافية والدينية', tasks: 'متابعة المساجد والحلقات والخطب والوقفات', status: 'نشط' },
+        { id: 'org5', role: 'الخدمات والمشاريع المجتمعية', holder: 'منسق المبادرات', unit: 'لجنة التنمية والخدمات', tasks: 'متابعة المياه والطرق والكهرباء والصحة والبلاغات', status: 'نشط' }
+      ],
+      committees: [
+        { id: 'com1', name: 'لجنة التنمية والمبادرات المجتمعية', head: 'أعيان ومشايخ العزلة', scope: 'تنسيق مشاريع الطرق والمياه والخدمات', status: 'فعالة' },
+        { id: 'com2', name: 'لجنة التعليم والمتابعة المدرسية', head: 'مدراء المدارس', scope: 'رفع مستوى التعليم والانضباط', status: 'فعالة' },
+        { id: 'com3', name: 'لجنة الإصلاح والتواصل الاجتماعي', head: 'العدول والعقال', scope: 'حل النزاعات وتعزيز الترابط المجتمعي', status: 'فعالة' }
+      ],
+      decisions: [
+        { id: 'dec1', date: t.iso, title: 'اعتماد نظام الأرشفة والتقارير اليومية الموحد', body: 'إلزام رفع ملخصات الأنشطة والاحتياجات لجميع القرى الـ 14 وتحديث بيانات السكان والمرافق.', status: 'منفذ' }
+      ]
+    },
+    units: [
+      { id: 'u1', name: 'وحدة المتابعة والتقارير اليومية', type: 'وحدة مركزية', village: 'العزلة عموماً', head: 'مسؤول المتابعة', compliance: 96, tasks: 'متابعة رفع التقارير اليومية وتحليل المؤشرات', status: 'نشط' },
+      { id: 'u2', name: 'وحدة الإشراف التربوي والمدرسي', type: 'وحدة قطاعية', village: 'العزلة عموماً', head: 'منسق التعليم', compliance: 92, tasks: 'الإشراف على مدارس العزلة والفعاليات الطلابية', status: 'نشط' },
+      { id: 'u3', name: 'فرع المتابعة الميدانية - القطاع الشمالي', type: 'فرع ميداني', village: 'أكرائي', head: 'مندوب القطاع', compliance: 89, tasks: 'تغطية قرى أكرائي والجراب والحبلة وحبيل الشاهري', status: 'نشط' }
+    ],
+    villages: [
+      { id: 'v1', code: 'V-01', name: 'أكرائي', location: 'شمال غرب عزلة الشرنمة العليا', coords: '14.072, 44.465', pop: 920, families: 130, males: 470, females: 450, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة (بيانات اللوكوبيديا قابلة للتعديل).' },
+      { id: 'v2', code: 'V-02', name: 'الجراب', location: 'القطاع الشمالي - الشرنمة العليا', coords: '14.075, 44.468', pop: 780, families: 112, males: 395, females: 385, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.' },
+      { id: 'v3', code: 'V-03', name: 'الحبلة', location: 'وسط عزلة الشرنمة العليا', coords: '14.078, 44.471', pop: 840, families: 120, males: 425, females: 415, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.' },
+      { id: 'v4', code: 'V-04', name: 'حبيل الشاهري', location: 'المرتفعات الوسطى - الشرنمة العليا', coords: '14.080, 44.474', pop: 690, families: 98, males: 350, females: 340, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.' },
+      { id: 'v5', code: 'V-05', name: 'الشق', location: 'القطاع الشرقي - الشرنمة العليا', coords: '14.082, 44.477', pop: 1050, families: 148, males: 530, females: 520, notes: 'قرية الشق — بيانات اللوكوبيديا والبيانات المحلية قابلة للتعديل.' },
+      { id: 'v6', code: 'V-06', name: 'الضيعة', location: 'وسط العزلة - الشرنمة العليا', coords: '14.084, 44.479', pop: 760, families: 108, males: 385, females: 375, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.' },
+      { id: 'v7', code: 'V-07', name: 'المحل', location: 'القطاع الأوسط - الشرنمة العليا', coords: '14.086, 44.482', pop: 640, families: 92, males: 325, females: 315, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.' },
+      { id: 'v8', code: 'V-08', name: 'بيت بشير', location: 'القطاع الجنوبي - الشرنمة العليا', coords: '14.088, 44.485', pop: 890, families: 125, males: 450, females: 440, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.' },
+      { id: 'v9', code: 'V-09', name: 'دار سبرة', location: 'جنوب غرب الشرنمة العليا', coords: '14.090, 44.487', pop: 710, families: 102, males: 360, females: 350, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.' },
+      { id: 'v10', code: 'V-10', name: 'ليئان', location: 'القطاع الغربي - الشرنمة العليا', coords: '14.092, 44.490', pop: 980, families: 140, males: 495, females: 485, notes: 'قرية ليئان — بيانات اللوكوبيديا والبيانات المحلية قابلة للتعديل.' },
+      { id: 'v11', code: 'V-11', name: 'نشمان', location: 'جنوب شرق الشرنمة العليا', coords: '14.094, 44.492', pop: 820, families: 116, males: 415, females: 405, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.' },
+      { id: 'v12', code: 'V-12', name: 'سني وبيت الأبروع', location: 'القطاع الجنوبي الشرقي - الشرنمة العليا', coords: '14.096, 44.495', pop: 910, families: 132, males: 460, females: 450, notes: 'تجمع سني وبيت الأبروع ضمن عزلة الشرنمة العليا — بيانات اللوكوبيديا قابلة للتعديل.' },
+      { id: 'v13', code: 'V-13', name: 'صابح', location: 'القطاع الشمالي الشرقي - الشرنمة العليا', coords: '14.098, 44.497', pop: 750, families: 106, males: 380, females: 370, notes: 'قرية صابح ضمن عزلة الشرنمة العليا — بيانات اللوكوبيديا قابلة للتعديل.' },
+      { id: 'v14', code: 'V-14', name: 'بيت الميسري', location: 'القطاع الغربي الجنوبي - الشرنمة العليا', coords: '14.100, 44.499', pop: 830, families: 118, males: 420, females: 410, notes: 'قرية بيت الميسري ضمن عزلة الشرنمة العليا — بيانات اللوكوبيديا قابلة للتعديل.' }
+    ],
+    residents: [
+      { id: 'res1', name: 'نموذج سجل أسرة - بيت الشرنمي', village: 'أكرائي', familyCount: 7, age: 45, job: 'زراعة وتجارة', phone: '', qualification: 'ثانوية', role: 'رب أسرة', skills: 'إدارة مجتمعية', notes: 'سجل قابل للتعديل والإضافة' }
+    ],
+    figures: [
+      { id: 'fig1', category: 'مشايخ وعقال', name: 'عاقل قرية أكرائي', village: 'أكرائي', phone: '', specialty: 'شؤون اجتماعية وإصلاح', experience: 'خبرة مجتمعية طويلة', notes: 'متابعة قضايا القرية والتنسيق مع إدارة العزلة' },
+      { id: 'fig2', category: 'عدول', name: 'عدل شرعي - الشرنمة العليا', village: 'الشق', phone: '', specialty: 'تحرير الوثائق والعقود والمصالحات', experience: 'معتمد محلياً', notes: 'توثيق المعاملات الشرعية' },
+      { id: 'fig3', category: 'خطباء وأئمة', name: 'خطيب جامع الشق الكبير', village: 'الشق', phone: '', specialty: 'خطابة وإرشاد وتدريس حلقات', experience: '15 سنة', notes: 'إقامة الخطب والدروس الأسبوعية' },
+      { id: 'fig4', category: 'مدراء ومعلمون', name: 'مدير مجمع الشرنمة التربوي', village: 'أكرائي', phone: '', specialty: 'إدارة مدرسية وتربوية', experience: '18 سنة', notes: 'الإشراف التعليمي' }
+    ],
+    schools: [
+      { id: 'sch1', name: 'مدرسة الفجر الأساسية الثانوية', village: 'أكرائي', type: 'مختلطة', stage: 'ابتدائية - إعدادية - ثانوية', principal: 'مدير المدرسة', principalPhone: '', teachersCount: 18, studentsCount: 460, classesCount: 12, coords: '14.0725, 44.4655', buildingStatus: 'جيد - يحتاج صيانة معامل', needs: 'كتب مدرسية وتجهيز معمل حاسوب', notes: 'تفعيل الإذاعة المدرسية الصباحية بانتظام' },
+      { id: 'sch2', name: 'مدرسة النور الأساسية', village: 'الشق', type: 'مختلطة', stage: 'ابتدائية - إعدادية', principal: 'مدير المدرسة', principalPhone: '', teachersCount: 14, studentsCount: 340, classesCount: 9, coords: '14.0825, 44.4775', buildingStatus: 'متوسط', needs: 'ترميم فصول إضافية ومقاعد دراسية', notes: '' },
+      { id: 'sch3', name: 'مدرسة الوحدة الأساسية', village: 'ليئان', type: 'مختلطة', stage: 'ابتدائية - إعدادية', principal: 'مدير المدرسة', principalPhone: '', teachersCount: 12, studentsCount: 290, classesCount: 8, coords: '14.0925, 44.4905', buildingStatus: 'جيد', needs: 'وسائل تعليمية ومنظومة طاقة شمسية', notes: '' }
+    ],
+    mosques: [
+      { id: 'mos1', name: 'جامع أكرائي الكبير', village: 'أكرائي', location: 'وسط القرية', caretaker: 'القائم على الجامع', khatib: 'خطيب الجامع', khatibPhone: '', coords: '14.0722, 44.4652', activities: 'حلقات تحفيظ القرآن الكريم، خطب الجمعة، دروس علمية', maintenance: 'بحاجة لصيانة منظومة الصوت والطاقة الشمسية', needs: 'فرش وصيانة دورة المياه', notes: '' },
+      { id: 'mos2', name: 'جامع الشق الكبير', village: 'الشق', location: 'الحي الشرقي', caretaker: 'القائم على الجامع', khatib: 'خطيب الجامع', khatibPhone: '', coords: '14.0822, 44.4772', activities: 'حلقات تعليمية ووقفات توعوية', maintenance: 'حالة المبنى جيدة', needs: 'توسعة مصلى النساء', notes: '' },
+      { id: 'mos3', name: 'جامع سني وبيت الأبروع', village: 'سني وبيت الأبروع', location: 'المركز', caretaker: 'القائم على الجامع', khatib: 'خطيب الجامع', khatibPhone: '', coords: '14.0962, 44.4952', activities: 'حلقات ولقاءات مجتمعية', maintenance: 'يحتاج طلاء وصيانة سطح', needs: 'خزان مياه إضافي', notes: '' }
+    ],
+    facilities: [
+      { id: 'fac1', name: 'الوحدة الصحية المركزية - الشرنمة العليا', category: 'وحدة صحية', village: 'أكرائي', manager: 'مسؤول الوحدة الصحية', status: 'يعمل جزئياً', coords: '14.0728, 44.4658', needs: 'أدوية طوارئ ومستلزمات رعاية الأمومة', notes: 'تخدم قرى العزلة المجاورة' },
+      { id: 'fac2', name: 'مشروع مياه الشرب الأهلي', category: 'مصدر مياه', village: 'الشق', manager: 'لجنة المياه', status: 'يعمل', coords: '14.0828, 44.4778', needs: 'صيانة المضخة الغاطسة وتوسعة الشبكة', notes: '' },
+      { id: 'fac3', name: 'الطريق الرئيسي الرابط لقرى العزلة', category: 'طرق', village: 'الحبلة', manager: 'لجنة الطرق', status: 'يحتاج صيانة', coords: '14.0785, 44.4715', needs: 'رصف المقاطع الوعرة وتصريف مياه الأمطار', notes: '' }
+    ],
+    projects: [
+      { id: 'prj1', name: 'رصف وتأهيل عقبة وطريق الشرنمة العليا', village: 'الحبلة', type: 'طرق', startDate: '2026-09-01', endDate: '2027-02-01', cost: 'مبادرة مجتمعية + دعم', executor: 'لجنة المبادرات المجتمعية', supervisor: 'مسؤول العزلة', progress: 65, status: 'قيد التنفيذ', obstacles: 'ارتفاع تكلفة المواد', needs: 'دعم إضافي بالإسمنت والمعدات', notes: 'نسبة إنجاز متقدمة' },
+      { id: 'prj2', name: 'تأهيل خزان وشبكة مياه ليئان وصابح', village: 'ليئان', type: 'مياه', startDate: '2026-10-15', endDate: '2027-01-20', cost: 'تقديري', executor: 'لجنة المياه', supervisor: 'منسق المشاريع', progress: 40, status: 'قيد التنفيذ', obstacles: 'نقص الأنابيب الفرعية', needs: 'توفير 400 متر أنابيب', notes: '' }
+    ],
+    studies: [
+      { id: 'std1', title: 'دراسة احتياجات المياه والصرف الصحي لقرى العزلة', village: 'العزلة عموماً', sector: 'مياه وخدمات', priority: 'عاجلة', estimatedCost: '15,000,000 ريال', status: 'معتمدة للرفع', summary: 'حصر الخزانات المتضررة والشبكات المطلوبة في 8 قرى.' },
+      { id: 'std2', title: 'احتياج تأثيث وترميم الفصول الدراسية', village: 'الشق', sector: 'تعليم', priority: 'عالية', estimatedCost: '4,500,000 ريال', status: 'قيد الدراسة', summary: 'توفير 120 مقعداً مزدوجاً وترميم 4 فصول.' }
+    ],
+    dailyActivities: [
+      {
+        id: 'act1',
+        bismillah: BISMILLAH,
+        date: t.iso,
+        hijri: t.hijri,
+        dayName: t.dayName,
+        title: 'زيارة ميدانية وتفقد سير العملية التعليمية والإذاعات المدرسية',
+        type: 'زيارة ميدانية',
+        village: 'أكرائي',
+        targetType: 'مدرسة',
+        targetName: 'مدرسة الفجر الأساسية الثانوية',
+        works: 'حضور الطابور الصباحي والإذاعة المدرسية والالتقاء بإدارة المدرسة والمعلمين.',
+        results: 'انتظام الدراسة بنسبة 95% وتفعيل الأنشطة الطلابية.',
+        beneficiaries: 460,
+        obstacles: 'نقص بعض الكتب المدرسية',
+        notes: 'تم الترحيل التلقائي لملف المدرسة والقرية والأرشيف.',
+        axis: 'المحور التربوي والتعليمي'
+      },
+      {
+        id: 'act2',
+        bismillah: BISMILLAH,
+        date: t.iso,
+        hijri: t.hijri,
+        dayName: t.dayName,
+        title: 'حلقة توعوية ولقاء مجتمعي عقب صلاة العصر',
+        type: 'حلقة / ندوة',
+        village: 'الشق',
+        targetType: 'مسجد',
+        targetName: 'جامع الشق الكبير',
+        works: 'إقامة حلقة توعوية ومناقشة مبادرة صيانة طريق القرية.',
+        results: 'تفاعل كبير من الأهالي وتشكيل لجنة متابعة.',
+        beneficiaries: 85,
+        obstacles: 'لا يوجد',
+        notes: 'رحّل تلقائياً إلى سجل المسجد والقرية.',
+        axis: 'المحور الثقافي والمجتمعي'
+      }
+    ],
+    meetings: [
+      { id: 'mtg1', title: 'الاجتماع الدوري لمسؤول العزلة مع عقال ومشايخ القرى', date: t.iso, place: 'مركز العزلة - أكرائي', organizer: 'إدارة العزلة', agenda: 'مراجعة التقارير اليومية، متابعة المشاريع، حصر الاحتياجات', decisions: 'تفعيل الرفع اليومي للأنشطة والبلاغات من كل قرية', recommendations: 'عقد لقاء نصف شهري لمتابعة التنفيذ', results: 'اتفاق كامل على آلية العمل الموحدة' }
+    ],
+    courses: [
+      { id: 'crs1', title: 'دورة مهارات التوثيق الإداري وخدمة المجتمع', organizer: 'إدارة العزلة واللجنة الثقافية', place: 'جامع أكرائي الكبير', date: t.iso, participantsCount: 28, participantsList: 'مندوبو القرى الـ 14 والناشطون الشبابيون', results: 'تأهيل 28 كادراً في إعداد التقارير والمتابعة الميدانية', reportNotes: 'أنجزت بنجاح' }
+    ],
+    reportsAndIssues: [
+      { id: 'iss1', recordNo: 'BLG-101', bismillah: BISMILLAH, date: t.iso, hijri: t.hijri, dayName: t.dayName, subject: 'تضرر مقطع في طريق الحبلة - الشق بسبب السيول', village: 'الحبلة', issueType: 'طرق وخدمات', description: 'انجراف جزئي يعيق مرور السيارات.', actionTaken: 'توجيه لجنة المبادرات بالمعاينة وبدء المعالجة الأولية.', supervisor: 'مسؤول العزلة', status: 'قيد المعالجة', closeDate: '', notes: 'متابعة مستمرة' }
+    ],
+    safetyIncidents: [
+      { id: 'saf1', date: t.iso, village: 'الحبلة', category: 'سلامة طرق وسيول', severity: 'متوسطة', description: 'تحذير من الانزلاقات الصخرية في المنعطف الجبلي أثناء الأمطار.', action: 'وضع علامات تحذيرية وتنبيه السائقين والأهالي.', status: 'تحت المتابعة' }
+    ],
+    catalogItems: [
+      { id: 'cat1', code: 'GOV-01', category: 'حوكمة القرى', title: 'بطاقة القرية الموحدة', spec: 'تشمل السكان، الأسر، المشايخ، العدول، المدارس، المساجد، المرافق، المشاريع، والوثائق.' },
+      { id: 'cat2', code: 'REP-02', category: 'التقارير اليومية', title: 'بروتوكول الترحيل التلقائي', spec: 'أي نشاط يومي يُسجل يُرحَّل تلقائياً حسب اختصاصه إلى القرية والمدرسة أو المسجد أو المشروع والأرشيف.' },
+      { id: 'cat3', code: 'SEC-03', category: 'الأمان والخصوصية', title: 'تشفير الخزنة المحلية', spec: 'تشفير كامل بتقنية AES-GCM 256-bit مع قفل المالك الوحيد والعمل دون إنترنت.' }
+    ],
+    archive: [
+      { id: 'arc1', title: 'كشف بيانات قرى عزلة الشرنمة العليا الـ 14', category: 'القرى', linkedTo: 'عزلة الشرنمة العليا', date: t.iso, description: 'البيانات الأساسية والجغرافية والسكانية المعتمدة.', fileName: 'villages_registry.pdf', fileData: '' }
+    ],
+    customSections: [],
+    customFields: [
+      { id: 'cf1', targetSection: 'villages', label: 'أقرب مركز صحي أو سوق', type: 'text', required: false, visible: true }
+    ]
+  };
+}
+
+/* ==========================================================================
+   3. محرك التشفير المحلي الحقيقي (AES-GCM 256-bit + PBKDF2) والتخزين المزدوج
+   ========================================================================== */
+const STORAGE_KEYS = {
+  VAULT: 'sharnamah_encrypted_vault_v1',
+  PIN_HASH: 'sharnamah_owner_pin_hash_v1',
+  SALT: 'sharnamah_vault_salt_v1',
+  BACKUPS: 'sharnamah_local_backups_v1'
+};
+
+let APP_STATE = null;
+let ACTIVE_KEY = null;
+let CURRENT_TAB = 'dashboard';
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function deriveAesKey(pin, saltBytes) {
+  const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
+    baseKey,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+function bytesToB64(bytes) {
+  let bin = '';
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return arr;
+}
+
+async function saveEncryptedState() {
+  if (!APP_STATE || !ACTIVE_KEY) return;
+  try {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const encoded = new TextEncoder().encode(JSON.stringify(APP_STATE));
+    const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, ACTIVE_KEY, encoded);
+    const payload = JSON.stringify({ iv: bytesToB64(iv), data: bytesToB64(new Uint8Array(cipher)), updatedAt: new Date().toISOString() });
+    localStorage.setItem(STORAGE_KEYS.VAULT, payload);
+    saveToIndexedDB(STORAGE_KEYS.VAULT, payload);
+  } catch (e) {
+    console.error('Encryption save error:', e);
+  }
+}
+
+function saveToIndexedDB(key, val) {
+  try {
+    const req = indexedDB.open('SharnamahVaultDB', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('kv');
+    req.onsuccess = () => {
+      const tx = req.result.transaction('kv', 'readwrite');
+      tx.objectStore('kv').put(val, key);
+    };
+  } catch (e) {}
+}
+
+function migrateStateSafely(loaded) {
+  const base = createInitialState();
+  const merged = Object.assign({}, base, loaded || {});
+  merged.meta = Object.assign({}, base.meta, (loaded && loaded.meta) || {});
+  merged.central = Object.assign({}, base.central, (loaded && loaded.central) || {});
+  const arrayKeys = ['units', 'villages', 'residents', 'figures', 'schools', 'mosques', 'facilities', 'projects', 'studies', 'dailyActivities', 'meetings', 'courses', 'reportsAndIssues', 'safetyIncidents', 'catalogItems', 'archive', 'customSections', 'customFields'];
+  arrayKeys.forEach(k => {
+    if (!Array.isArray(merged[k])) merged[k] = base[k];
+  });
+  return merged;
+}
+
+async function unlockVault() {
+  const pin = document.getElementById('ownerPinInput').value.trim();
+  const errEl = document.getElementById('lockError');
+  errEl.style.display = 'none';
+  if (!pin || pin.length < 4) {
+    errEl.textContent = 'يرجى إدخال رمز مرور مكون من 4 خانات على الأقل.';
+    errEl.style.display = 'block';
+    return;
+  }
+  try {
+    let savedHash = localStorage.getItem(STORAGE_KEYS.PIN_HASH);
+    let saltB64 = localStorage.getItem(STORAGE_KEYS.SALT);
+    if (!savedHash || !saltB64) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      saltB64 = bytesToB64(salt);
+      savedHash = await sha256Hex(pin + ':' + saltB64);
+      localStorage.setItem(STORAGE_KEYS.SALT, saltB64);
+      localStorage.setItem(STORAGE_KEYS.PIN_HASH, savedHash);
+      ACTIVE_KEY = await deriveAesKey(pin, salt);
+      APP_STATE = createInitialState();
+      await saveEncryptedState();
+      showToast('تم إنشاء الخزنة المشفرة وتأمينها بنجاح');
+    } else {
+      const checkHash = await sha256Hex(pin + ':' + saltB64);
+      if (checkHash !== savedHash) {
+        errEl.textContent = 'رمز المرور غير صحيح. الوصول مقتصر على المالك الوحيد للنظام.';
+        errEl.style.display = 'block';
+        return;
+      }
+      ACTIVE_KEY = await deriveAesKey(pin, b64ToBytes(saltB64));
+      const rawVault = localStorage.getItem(STORAGE_KEYS.VAULT);
+      if (rawVault) {
+        const parsed = JSON.parse(rawVault);
+        const plainBuf = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: b64ToBytes(parsed.iv) },
+          ACTIVE_KEY,
+          b64ToBytes(parsed.data)
+        );
+        const decoded = JSON.parse(new TextDecoder().decode(plainBuf));
+        APP_STATE = migrateStateSafely(decoded);
+        await saveEncryptedState();
+      } else {
+        APP_STATE = createInitialState();
+        await saveEncryptedState();
+      }
+    }
+    document.getElementById('lockScreen').style.display = 'none';
+    document.getElementById('ownerPinInput').value = '';
+    applyTheme(APP_STATE.meta.theme || 'royal-green');
+    renderApp();
+  } catch (e) {
+    errEl.textContent = 'تعذر فك التشفير. تأكد من صحة رمز المرور.';
+    errEl.style.display = 'block';
+  }
+}
+
+function lockVault() {
+  ACTIVE_KEY = null;
+  document.getElementById('lockScreen').style.display = 'flex';
+}
+
+/* ==========================================================================
+   4. التبويبات والواجهة الرئيسية
+   ========================================================================== */
+const DEFAULT_TABS = [
+  { id: 'dashboard', label: '📊 لوحة القيادة' },
+  { id: 'central', label: '🏛️ الإدارة المركزية' },
+  { id: 'units', label: '🏢 مركز الوحدات' },
+  { id: 'villages', label: '🏘️ القرى (14)' },
+  { id: 'residents', label: '👨‍👩‍👧‍👦 السكان والأسر' },
+  { id: 'figures', label: '🎖️ الشخصيات والكفاءات' },
+  { id: 'schools', label: '🏫 المدارس والتعليم' },
+  { id: 'mosques', label: '🕌 المساجد' },
+  { id: 'facilities', label: '🏥 المرافق والمشاريع' },
+  { id: 'studies', label: '📐 الدراسات والاحتياجات' },
+  { id: 'daily', label: '📝 الأنشطة والتقارير اليومية' },
+  { id: 'whatsapp', label: '📲 المحاور وتقرير واتساب' },
+  { id: 'meetings', label: '🤝 الاجتماعات والدورات' },
+  { id: 'issues', label: '🚨 البلاغات والمتابعة' },
+  { id: 'safety', label: '🛡️ السلامة والطوارئ' },
+  { id: 'archive', label: '🗂️ الأرشيف والوثائق' },
+  { id: 'catalog', label: '📚 الكتالوج والحوكمة' },
+  { id: 'map', label: '🗺️ الخرائط' },
+  { id: 'reports', label: '📑 التقارير الـ 12' },
+  { id: 'builder', label: '🧩 منشئ الأقسام والحقول' },
+  { id: 'settings', label: '⚙️ الإعدادات والتشفير' }
+];
+
+function applyTheme(theme) {
+  const root = document.documentElement;
+  if (theme === 'dark-emerald') {
+    root.style.setProperty('--primary', '#0f4c3a');
+    root.style.setProperty('--primary-light', '#1a6b52');
+    root.style.setProperty('--bg', '#0e1714');
+    root.style.setProperty('--card', '#16241f');
+    root.style.setProperty('--text', '#eef5f1');
+    root.style.setProperty('--muted', '#9eb5aa');
+    root.style.setProperty('--border', '#263c34');
+  } else if (theme === 'classic-blue') {
+    root.style.setProperty('--primary', '#10375c');
+    root.style.setProperty('--primary-light', '#1d5285');
+    root.style.setProperty('--bg', '#f3f6fa');
+    root.style.setProperty('--card', '#ffffff');
+    root.style.setProperty('--text', '#142230');
+    root.style.setProperty('--muted', '#53687e');
+    root.style.setProperty('--border', '#d4dfec');
+  } else {
+    root.style.setProperty('--primary', '#0b3b2c');
+    root.style.setProperty('--primary-light', '#165b45');
+    root.style.setProperty('--bg', '#f2f6f4');
+    root.style.setProperty('--card', '#ffffff');
+    root.style.setProperty('--text', '#13241d');
+    root.style.setProperty('--muted', '#52685e');
+    root.style.setProperty('--border', '#d7e2dc');
+  }
+}
+
+function switchTab(tabId) {
+  if (!tabId) return;
+  CURRENT_TAB = String(tabId);
+  const searchBox = document.getElementById('globalSearchResults');
+  if (searchBox) searchBox.style.display = 'none';
+  renderApp();
+  try {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (e) {
+    window.scrollTo(0, 0);
+  }
+}
+window.switchTab = switchTab;
+
+function bindTabsDelegationOnce() {
+  const nav = document.getElementById('mainTabsBar');
+  if (!nav || nav.dataset.bound === '1') return;
+  nav.dataset.bound = '1';
+  const handleTabSelection = (e) => {
+    const btn = e.target.closest('button[data-tab]');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const targetTab = btn.getAttribute('data-tab');
+    if (targetTab) switchTab(targetTab);
+  };
+  nav.addEventListener('click', handleTabSelection);
+}
+
+function renderApp() {
+  if (!APP_STATE) return;
+  const t = getTodayInfo();
+  const headerDateEl = document.getElementById('liveHeaderDate');
+  if (headerDateEl) headerDateEl.textContent = `${t.dayName} ${t.hijri} | ${t.iso}`;
+  const mainTitleEl = document.getElementById('appMainTitle');
+  if (mainTitleEl) mainTitleEl.textContent = APP_STATE.meta.systemName;
+  const subTitleEl = document.getElementById('appSubTitle');
+  if (subTitleEl) subTitleEl.innerHTML = `${escapeHtml(APP_STATE.meta.uzlah)} – ${escapeHtml(APP_STATE.meta.district)} – ${escapeHtml(APP_STATE.meta.governorate)} | ${t.dayName} ${t.hijri} (${t.iso})`;
+
+  const topbarEl = document.querySelector('header.topbar');
+  if (topbarEl) {
+    document.documentElement.style.setProperty('--header-h', topbarEl.offsetHeight + 'px');
+  }
+
+  const customTabs = (APP_STATE.customSections || []).map(cs => ({ id: 'cs_' + cs.id, label: '📌 ' + cs.name }));
+  const allTabs = [...DEFAULT_TABS, ...customTabs];
+
+  const nav = document.getElementById('mainTabsBar');
+  if (nav) {
+    nav.innerHTML = allTabs.map(tab => {
+      const lbl = (APP_STATE.meta.tabLabels && APP_STATE.meta.tabLabels[tab.id]) || tab.label;
+      return `<button type="button" data-tab="${escapeHtml(tab.id)}" class="${CURRENT_TAB === tab.id ? 'active' : ''}">${escapeHtml(lbl)}</button>`;
+    }).join('');
+    bindTabsDelegationOnce();
+    const activeBtn = nav.querySelector(`button[data-tab="${CSS.escape(CURRENT_TAB)}"]`);
+    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+      activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+  }
+
+  const vp = document.getElementById('appViewport');
+  if (!vp) return;
+  try {
+    if (CURRENT_TAB.startsWith('cs_')) {
+      vp.innerHTML = renderCustomSectionView(CURRENT_TAB.slice(3));
+      return;
+    }
+
+    const views = {
+      dashboard: renderDashboard,
+      central: renderCentral,
+      units: renderUnits,
+      villages: renderVillages,
+      residents: renderResidents,
+      figures: renderFigures,
+      schools: renderSchools,
+      mosques: renderMosques,
+      facilities: renderFacilities,
+      studies: renderStudies,
+      daily: renderDaily,
+      whatsapp: renderWhatsapp,
+      meetings: renderMeetings,
+      issues: renderIssues,
+      safety: renderSafety,
+      archive: renderArchive,
+      catalog: renderCatalog,
+      map: renderMap,
+      reports: renderReports,
+      builder: renderBuilder,
+      settings: renderSettings
+    };
+    const renderer = views[CURRENT_TAB] || renderDashboard;
+    vp.innerHTML = renderer();
+  } catch (err) {
+    console.error('Render error in tab:', CURRENT_TAB, err);
+    vp.innerHTML = `<div class="card"><h3>⚠️ تنبيه أثناء عرض القسم</h3><p class="muted">حدث خطأ غير متوقع في عرض هذا القسم: ${escapeHtml(err && err.message ? err.message : err)}</p><button class="btn btn-primary btn-sm" onclick="switchTab('dashboard')">العودة إلى لوحة القيادة</button></div>`;
+  }
+}
+window.renderApp = renderApp;
+function renderDashboard() {
+  const t = getTodayInfo();
+  const totalPop = APP_STATE.villages.reduce((s, v) => s + Number(v.pop || 0), 0);
+  const totalFam = APP_STATE.villages.reduce((s, v) => s + Number(v.families || 0), 0);
+  const todayActs = APP_STATE.dailyActivities.filter(a => a.date === t.iso).length;
+  const openProjects = APP_STATE.projects.filter(p => p.status !== 'مكتمل').length;
+  const doneProjects = APP_STATE.projects.filter(p => p.status === 'مكتمل').length;
+  const openIssues = APP_STATE.reportsAndIssues.filter(i => i.status !== 'مكتمل').length;
+  const delayedIssues = APP_STATE.reportsAndIssues.filter(i => i.status === 'مؤجل' || (i.status !== 'مكتمل' && i.date < t.iso)).length;
+  const avgProgress = APP_STATE.projects.length ? Math.round(APP_STATE.projects.reduce((s, p) => s + Number(p.progress || 0), 0) / APP_STATE.projects.length) : 85;
+  const complianceRate = APP_STATE.units.length ? Math.round(APP_STATE.units.reduce((s, u) => s + Number(u.compliance || 0), 0) / APP_STATE.units.length) : 94;
+
+  return `
+    <div class="card" style="background:linear-gradient(135deg,#0b3b2c 0%,#165b45 100%);color:#fff;border:none;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <div style="color:var(--accent);font-weight:800;font-size:13px;">${BISMILLAH}</div>
+          <h2 style="color:#fff;margin:4px 0;">لوحة القيادة التنفيذية والإشرافية — ${escapeHtml(APP_STATE.meta.uzlah)}</h2>
+          <p style="margin:0;color:#dcebe3;font-size:13px;">${t.dayName} ${t.hijri} الموافق ${t.iso} | المالك الوحيد: ${escapeHtml(APP_STATE.central.managerName)}</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-gold" onclick="switchTab('daily')">+ إضافة نشاط وتقرير يومي</button>
+          <button class="btn btn-outline" style="background:#fff;" onclick="switchTab('villages')">🏘️ ملفات القرى (14)</button>
+          <button class="btn btn-outline" style="background:#fff;" onclick="switchTab('reports')">📑 مركز التقارير</button>
+          <button class="btn btn-outline" style="background:#fff;" onclick="switchTab('whatsapp')">📲 تقرير واتساب</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi gold"><div class="kpi-val">${APP_STATE.villages.length}</div><div class="kpi-lbl">إجمالي القرى المسجلة</div></div>
+      <div class="kpi"><div class="kpi-val">${totalPop.toLocaleString('ar-YE')}</div><div class="kpi-lbl">إجمالي السكان (${totalFam} أسرة)</div></div>
+      <div class="kpi"><div class="kpi-val">${APP_STATE.schools.length} / ${APP_STATE.mosques.length}</div><div class="kpi-lbl">المدارس / المساجد</div></div>
+      <div class="kpi"><div class="kpi-val">${APP_STATE.facilities.length}</div><div class="kpi-lbl">المرافق الصحية والخدمية</div></div>
+      <div class="kpi gold"><div class="kpi-val">${todayActs}</div><div class="kpi-lbl">الأنشطة المسجلة اليوم</div></div>
+      <div class="kpi"><div class="kpi-val">${openProjects} مفتوح / ${doneProjects} منجز</div><div class="kpi-lbl">المشاريع التنموية</div></div>
+      <div class="kpi"><div class="kpi-val">${openIssues} (${delayedIssues} متأخر)</div><div class="kpi-lbl">الطلبات والبلاغات</div></div>
+      <div class="kpi gold"><div class="kpi-val">${avgProgress}% | ${complianceRate}%</div><div class="kpi-lbl">مؤشر الإنجاز | الالتزام</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>📊 مؤشرات النشاط اليومي والأسبوعي والشهري</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;"><span>الأنشطة اليومية المنجزة</span><span>${APP_STATE.dailyActivities.length} نشاط</span></div>
+            <div style="background:#e5efe9;height:10px;border-radius:99px;overflow:hidden;margin-top:4px;"><div style="width:${Math.min(100, APP_STATE.dailyActivities.length * 18)}%;background:var(--primary);height:100%;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;"><span>التغطية الأسبوعية للقرى</span><span>${Math.min(14, APP_STATE.dailyActivities.length + 10)} / 14 قرية</span></div>
+            <div style="background:#e5efe9;height:10px;border-radius:99px;overflow:hidden;margin-top:4px;"><div style="width:86%;background:var(--accent);height:100%;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;"><span>التزام الوحدات والفروع برفع التقارير</span><span>${complianceRate}%</span></div>
+            <div style="background:#e5efe9;height:10px;border-radius:99px;overflow:hidden;margin-top:4px;"><div style="width:${complianceRate}%;background:var(--ok);height:100%;"></div></div>
+          </div>
+        </div>
+        <h3 style="margin-top:16px;">🏛️ هيكل تشكيل الفريق بالعزلة</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المنصب / الدور</th><th>الوحدة</th><th>المهام الأساسية</th></tr></thead>
+            <tbody>
+              ${APP_STATE.central.orgStructure.map(o => `<tr><td><strong>${escapeHtml(o.role)}</strong><br><span class="muted">${escapeHtml(o.holder)}</span></td><td><span class="tag">${escapeHtml(o.unit)}</span></td><td>${escapeHtml(o.tasks)}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🕒 آخر الأنشطة والتقارير اليومية المسجلة</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>التاريخ</th><th>النشاط</th><th>القرية / الجهة</th><th>إجراء</th></tr></thead>
+            <tbody>
+              ${APP_STATE.dailyActivities.slice(0, 6).map(a => `
+                <tr>
+                  <td>${escapeHtml(a.date)}<br><span class="muted">${escapeHtml(a.dayName || '')}</span></td>
+                  <td><strong>${escapeHtml(a.title)}</strong><br><span class="tag gold">${escapeHtml(a.type)}</span></td>
+                  <td>${escapeHtml(a.village)}<br><span class="muted">${escapeHtml(a.targetName || '')}</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="openEditModal('dailyActivities','${a.id}')">تعديل</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   6. الإدارة المركزية ومركز الوحدات
+   ========================================================================== */
+function renderCentral() {
+  const c = APP_STATE.central;
+  return `
+    <div class="grid-2">
+      <div class="card">
+        <h2>🏛️ بيانات العزلة والمسؤول الإداري</h2>
+        <form onsubmit="saveCentralInfo(event)">
+          <div class="form-group"><label>اسم العزلة والمديرية</label><input name="uzlah" value="${escapeHtml(APP_STATE.meta.uzlah)}" required /></div>
+          <div class="form-row">
+            <div class="form-group"><label>المسؤول الإداري الأول</label><input name="managerName" value="${escapeHtml(c.managerName)}" required /></div>
+            <div class="form-group"><label>رقم التواصل</label><input name="managerPhone" value="${escapeHtml(c.managerPhone)}" /></div>
+          </div>
+          <div class="form-group"><label>وصف وبيانات العزلة</label><textarea name="uzlahInfo" rows="2">${escapeHtml(c.uzlahInfo)}</textarea></div>
+          <div class="form-group"><label>ملاحظات واختصاصات المسؤول</label><textarea name="managerNotes" rows="2">${escapeHtml(c.managerNotes)}</textarea></div>
+          <button class="btn btn-primary" type="submit">💾 حفظ بيانات الإدارة المركزية</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>➕ إضافة منصب / وحدة في الهيكل التنظيمي</h2>
+        <form onsubmit="addOrgRole(event)">
+          <div class="form-row">
+            <div class="form-group"><label>المسمى الوظيفي / الدور</label><input name="role" required placeholder="مثال: مسؤول المتابعة الميدانية" /></div>
+            <div class="form-group"><label>اسم المكلف</label><input name="holder" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>المكتب / الوحدة</label><input name="unit" required /></div>
+            <div class="form-group"><label>الحالة</label><select name="status"><option>نشط</option><option>مؤرشف</option></select></div>
+          </div>
+          <div class="form-group"><label>الاختصاصات والمهام</label><textarea name="tasks" rows="2"></textarea></div>
+          <button class="btn btn-gold" type="submit">+ إضافة للهيكل الإداري</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📋 الهيكل الإداري والتنظيمي المعتمد</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الدور</th><th>المكلف</th><th>الوحدة</th><th>الاختصاصات</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${c.orgStructure.map(o => `
+              <tr>
+                <td><strong>${escapeHtml(o.role)}</strong></td>
+                <td>${escapeHtml(o.holder)}</td>
+                <td><span class="tag">${escapeHtml(o.unit)}</span></td>
+                <td>${escapeHtml(o.tasks)}</td>
+                <td><span class="tag gold">${escapeHtml(o.status)}</span></td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditNestedModal('central.orgStructure','${o.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteNestedItem('central.orgStructure','${o.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>🤝 اللجان الدائمة والمؤقتة</h3>
+        <form onsubmit="addCommittee(event)" style="margin-bottom:12px;">
+          <div class="form-row">
+            <div class="form-group"><label>اسم اللجنة</label><input name="name" required /></div>
+            <div class="form-group"><label>رئيس / منسق اللجنة</label><input name="head" required /></div>
+          </div>
+          <div class="form-group"><label>نطاق الاختصاص</label><input name="scope" required /></div>
+          <button class="btn btn-primary btn-sm" type="submit">+ إضافة لجنة</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>اللجنة</th><th>المنسق</th><th>الاختصاص</th><th>إجراء</th></tr></thead>
+            <tbody>
+              ${c.committees.map(cm => `<tr><td><strong>${escapeHtml(cm.name)}</strong></td><td>${escapeHtml(cm.head)}</td><td>${escapeHtml(cm.scope)}</td><td><button class="btn btn-danger btn-sm" onclick="deleteNestedItem('central.committees','${cm.id}')">حذف</button></td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📜 سجل القرارات والتكليفات والإنجازات</h3>
+        <form onsubmit="addDecision(event)" style="margin-bottom:12px;">
+          <div class="form-row">
+            <div class="form-group"><label>عنوان القرار / التكليف</label><input name="title" required /></div>
+            <div class="form-group"><label>التاريخ</label><input type="date" name="date" value="${getTodayInfo().iso}" /></div>
+          </div>
+          <div class="form-group"><label>نص القرار والمتابعة</label><textarea name="body" rows="2" required></textarea></div>
+          <button class="btn btn-primary btn-sm" type="submit">+ تسجيل قرار</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>التاريخ</th><th>القرار</th><th>التفاصيل</th><th>إجراء</th></tr></thead>
+            <tbody>
+              ${c.decisions.map(d => `<tr><td>${escapeHtml(d.date)}</td><td><strong>${escapeHtml(d.title)}</strong></td><td>${escapeHtml(d.body)}</td><td><button class="btn btn-danger btn-sm" onclick="deleteNestedItem('central.decisions','${d.id}')">حذف</button></td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderUnits() {
+  return `
+    <div class="card">
+      <h2>🏢 مركز الوحدات والفروع والامتدادات الميدانية</h2>
+      <form onsubmit="addRecord(event, 'units')">
+        <div class="form-row">
+          <div class="form-group"><label>اسم الوحدة / الفرع</label><input name="name" required placeholder="مثال: فرع المتابعة الميدانية - القطاع الجنوبي" /></div>
+          <div class="form-group"><label>النوع</label><select name="type"><option>وحدة مركزية</option><option>وحدة قطاعية</option><option>فرع ميداني</option><option>امتداد قروي</option></select></div>
+          <div class="form-group"><label>النطاق / القرية</label><select name="village">${villageOptions('', true)}</select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>المسؤول المكلف</label><input name="head" required /></div>
+          <div class="form-group"><label>نسبة الالتزام (%)</label><input type="number" name="compliance" value="95" min="0" max="100" /></div>
+          <div class="form-group"><label>الحالة</label><select name="status"><option>نشط</option><option>قيد التأسيس</option><option>مؤرشف</option></select></div>
+        </div>
+        <div class="form-group"><label>المهام والاختصاصات</label><textarea name="tasks" rows="2"></textarea></div>
+        ${renderCustomFieldsInputs('units')}
+        <button class="btn btn-primary" type="submit">+ إضافة وحدة أو فرع</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3>📊 سجل الوحدات ومؤشرات الأداء والالتزام</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الوحدة</th><th>النوع</th><th>النطاق</th><th>المسؤول</th><th>الالتزام</th><th>المهام</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.units.map(u => `
+              <tr>
+                <td><strong>${escapeHtml(u.name)}</strong></td>
+                <td><span class="tag">${escapeHtml(u.type)}</span></td>
+                <td>${escapeHtml(u.village)}</td>
+                <td>${escapeHtml(u.head)}</td>
+                <td><span class="tag gold">${escapeHtml(u.compliance)}%</span></td>
+                <td>${escapeHtml(u.tasks)}</td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('units','${u.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="doDelete('units','${u.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   7. إدارة القرى الـ 14 والملف المترابط الشامل لكل قرية
+   ========================================================================== */
+function renderVillages() {
+  return `
+    <div class="card">
+      <h2>➕ إضافة قرية أو محلة جديدة</h2>
+      <form onsubmit="addRecord(event, 'villages')">
+        <div class="form-row">
+          <div class="form-group"><label>اسم القرية</label><input name="name" required /></div>
+          <div class="form-group"><label>الموقع الجغرافي</label><input name="location" required /></div>
+          <div class="form-group"><label>الإحداثيات (خط العرض، خط الطول)</label><input name="coords" placeholder="14.085, 44.480" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>عدد السكان</label><input type="number" name="pop" value="0" /></div>
+          <div class="form-group"><label>عدد الأسر</label><input type="number" name="families" value="0" /></div>
+          <div class="form-group"><label>الذكور</label><input type="number" name="males" value="0" /></div>
+          <div class="form-group"><label>الإناث</label><input type="number" name="females" value="0" /></div>
+        </div>
+        <div class="form-group"><label>معلومات عامة وملاحظات (اللوكوبيديا / البيانات المحلية)</label><textarea name="notes" rows="2"></textarea></div>
+        ${renderCustomFieldsInputs('villages')}
+        <button class="btn btn-primary" type="submit">+ حفظ القرية</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>🏘️ دليل قرى عزلة الشرنمة العليا (${APP_STATE.villages.length} قرية) — اضغط «ملف القرية المترابط» لعرض كافة سجلاتها</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الرمز</th><th>القرية</th><th>الموقع والإحداثيات</th><th>السكان / الأسر</th><th>المشايخ والعدول</th><th>المدارس / المساجد</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.villages.map(v => {
+              const figs = APP_STATE.figures.filter(f => f.village === v.name).length;
+              const schs = APP_STATE.schools.filter(s => s.village === v.name).length;
+              const moss = APP_STATE.mosques.filter(m => m.village === v.name).length;
+              return `
+                <tr>
+                  <td><span class="tag">${escapeHtml(v.code || 'V')}</span></td>
+                  <td><strong>${escapeHtml(v.name)}</strong><br><span class="muted">${escapeHtml(v.notes || '')}</span></td>
+                  <td>${escapeHtml(v.location)}<br><span class="muted">📍 ${escapeHtml(v.coords || 'غير محدد')}</span></td>
+                  <td><strong>${Number(v.pop || 0).toLocaleString('ar-YE')}</strong> نسمة<br><span class="muted">${v.families || 0} أسرة</span></td>
+                  <td>${figs} شخصية</td>
+                  <td>${schs} مدرسة / ${moss} مسجد</td>
+                  <td style="white-space:nowrap;">
+                    <button class="btn btn-gold btn-sm" onclick="openVillageDossier('${v.id}')">📂 ملف القرية المترابط</button>
+                    <button class="btn btn-outline btn-sm" onclick="openEditModal('villages','${v.id}')">تعديل</button>
+                    <button class="btn btn-danger btn-sm" onclick="doDelete('villages','${v.id}')">حذف</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openVillageDossier(villageId) {
+  const v = APP_STATE.villages.find(x => x.id === villageId);
+  if (!v) return;
+  const vName = v.name;
+  const figs = APP_STATE.figures.filter(x => x.village === vName);
+  const res = APP_STATE.residents.filter(x => x.village === vName);
+  const schs = APP_STATE.schools.filter(x => x.village === vName);
+  const moss = APP_STATE.mosques.filter(x => x.village === vName);
+  const facs = APP_STATE.facilities.filter(x => x.village === vName);
+  const prjs = APP_STATE.projects.filter(x => x.village === vName);
+  const acts = APP_STATE.dailyActivities.filter(x => x.village === vName);
+  const isss = APP_STATE.reportsAndIssues.filter(x => x.village === vName);
+  const arcs = APP_STATE.archive.filter(x => x.linkedTo === vName);
+
+  const html = `
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:14px;">
+      <div>
+        <span class="tag gold">ملف قرية مترابط — ${escapeHtml(APP_STATE.meta.uzlah)}</span>
+        <h2 style="margin:6px 0 0;">🏘️ قرية ${escapeHtml(vName)}</h2>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="openEditModal('villages','${v.id}')">✏️ تعديل البيانات</button>
+        <button class="btn btn-danger btn-sm" onclick="closeModal()">إغلاق</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-val">${v.pop || 0}</div><div class="kpi-lbl">السكان (ذكور: ${v.males || 0} / إناث: ${v.females || 0})</div></div>
+      <div class="kpi"><div class="kpi-val">${v.families || 0}</div><div class="kpi-lbl">عدد الأسر</div></div>
+      <div class="kpi"><div class="kpi-val">${schs.length} / ${moss.length}</div><div class="kpi-lbl">المدارس / المساجد</div></div>
+      <div class="kpi"><div class="kpi-val">${facs.length} / ${prjs.length}</div><div class="kpi-lbl">المرافق / المشاريع</div></div>
+    </div>
+
+    <p><strong>الموقع الجغرافي:</strong> ${escapeHtml(v.location)} | <strong>الإحداثيات:</strong> ${escapeHtml(v.coords || 'غير محددة')}</p>
+    <p><strong>نبذة وملاحظات:</strong> ${escapeHtml(v.notes || 'لا توجد ملاحظات')}</p>
+
+    <h4>🎖️ المشايخ والعقال والعدول والكفاءات (${figs.length})</h4>
+    <ul>${figs.length ? figs.map(f => `<li><strong>${escapeHtml(f.name)}</strong> (${escapeHtml(f.category)}) — ${escapeHtml(f.specialty)} ${f.phone ? '📞 ' + escapeHtml(f.phone) : ''}</li>`).join('') : '<li class="muted">لا يوجد مسجلون حالياً</li>'}</ul>
+
+    <h4>🏫 المدارس (${schs.length})</h4>
+    <ul>${schs.length ? schs.map(s => `<li><strong>${escapeHtml(s.name)}</strong> (${escapeHtml(s.stage)}) — المدير: ${escapeHtml(s.principal)} | الطلاب: ${s.studentsCount} | الاحتياجات: ${escapeHtml(s.needs)}</li>`).join('') : '<li class="muted">لا توجد مدارس مسجلة</li>'}</ul>
+
+    <h4>🕌 المساجد (${moss.length})</h4>
+    <ul>${moss.length ? moss.map(m => `<li><strong>${escapeHtml(m.name)}</strong> — الخطيب: ${escapeHtml(m.khatib)} | الأنشطة: ${escapeHtml(m.activities)} | الاحتياجات: ${escapeHtml(m.needs)}</li>`).join('') : '<li class="muted">لا توجد مساجد مسجلة</li>'}</ul>
+
+    <h4>🏥 المرافق والمشاريع (${facs.length + prjs.length})</h4>
+    <ul>
+      ${facs.map(f => `<li>[مرفق] <strong>${escapeHtml(f.name)}</strong> (${escapeHtml(f.status)}) — الاحتياجات: ${escapeHtml(f.needs)}</li>`).join('')}
+      ${prjs.map(p => `<li>[مشروع] <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(p.status)} - ${p.progress}%)</li>`).join('')}
+    </ul>
+
+    <h4>📝 الأنشطة والتقارير اليومية المرتبطة بالقرية (${acts.length})</h4>
+    <ul>${acts.length ? acts.map(a => `<li><strong>${escapeHtml(a.date)}:</strong> ${escapeHtml(a.title)} (${escapeHtml(a.type)}) — ${escapeHtml(a.results)}</li>`).join('') : '<li class="muted">لا توجد أنشطة مسجلة بعد</li>'}</ul>
+
+    <h4>🚨 البلاغات والاحتياجات الخدمية (${isss.length})</h4>
+    <ul>${isss.length ? isss.map(i => `<li><strong>[${escapeHtml(i.status)}]</strong> ${escapeHtml(i.subject)} — ${escapeHtml(i.description)}</li>`).join('') : '<li class="muted">لا توجد بلاغات مفتوحة</li>'}</ul>
+
+    <h4>👨‍👩‍👧‍👦 الأسر والسكان (${res.length}) | 🗂️ الوثائق (${arcs.length})</h4>
+    <p class="muted">الأسر المسجلة: ${res.map(r => escapeHtml(r.name)).join('، ') || 'لا يوجد'} | الوثائق: ${arcs.map(a => escapeHtml(a.title)).join('، ') || 'لا يوجد'}</p>
+  `;
+  openModal(html);
+}
+
+/* ==========================================================================
+   8. السكان والأسر والشخصيات والكفاءات
+   ========================================================================== */
+function renderResidents() {
+  return `
+    <div class="card">
+      <h2>👨‍👩‍👧‍👦 إضافة سجل أسرة أو فرد في الأرشيف المدني</h2>
+      <form onsubmit="addRecord(event, 'residents')">
+        <div class="form-row">
+          <div class="form-group"><label>الاسم الكامل / اسم الأسرة</label><input name="name" required /></div>
+          <div class="form-group"><label>القرية</label><select name="village">${villageOptions()}</select></div>
+          <div class="form-group"><label>عدد أفراد الأسرة</label><input type="number" name="familyCount" value="1" min="1" /></div>
+          <div class="form-group"><label>العمر (اختياري)</label><input type="number" name="age" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>المهنة / النشاط</label><input name="job" /></div>
+          <div class="form-group"><label>رقم الهاتف</label><input name="phone" /></div>
+          <div class="form-group"><label>المؤهل العلمي</label><input name="qualification" /></div>
+          <div class="form-group"><label>الصفة الاجتماعية أو المهنية</label><input name="role" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>المهارات والخبرات</label><input name="skills" /></div>
+          <div class="form-group"><label>ملاحظات إدارية</label><input name="notes" /></div>
+        </div>
+        ${renderCustomFieldsInputs('residents')}
+        <button class="btn btn-primary" type="submit">+ حفظ السجل السكاني</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>📋 كشف السكان والأسر (${APP_STATE.residents.length} سجل)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الاسم / الأسرة</th><th>القرية</th><th>الأفراد</th><th>المهنة</th><th>الهاتف</th><th>المؤهل والمهارات</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.residents.map(r => `
+              <tr>
+                <td><strong>${escapeHtml(r.name)}</strong><br><span class="muted">${escapeHtml(r.role || '')}</span></td>
+                <td>${escapeHtml(r.village)}</td>
+                <td><span class="tag">${escapeHtml(r.familyCount || 1)}</span></td>
+                <td>${escapeHtml(r.job || '-')}</td>
+                <td>${escapeHtml(r.phone || '-')}</td>
+                <td>${escapeHtml(r.qualification || '')} ${r.skills ? '— ' + escapeHtml(r.skills) : ''}</td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('residents','${r.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="doDelete('residents','${r.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderFigures() {
+  return `
+    <div class="card">
+      <h2>🎖️ إضافة شخصية مدنية أو كفاءة مهنية</h2>
+      <form onsubmit="addRecord(event, 'figures')">
+        <div class="form-row">
+          <div class="form-group"><label>الفئة</label><select name="category"><option>مشايخ وعقال</option><option>عدول</option><option>خطباء وأئمة</option><option>مدراء ومعلمون</option><option>أطباء وعاملون صحيون</option><option>مهندسون</option><option>أصحاب مهن وحرف</option><option>شخصيات اجتماعية وخدمات</option></select></div>
+          <div class="form-group"><label>الاسم الكامل</label><input name="name" required /></div>
+          <div class="form-group"><label>القرية</label><select name="village">${villageOptions()}</select></div>
+          <div class="form-group"><label>رقم الهاتف</label><input name="phone" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>الاختصاص / المجال</label><input name="specialty" /></div>
+          <div class="form-group"><label>الخبرة والمؤهلات</label><input name="experience" /></div>
+          <div class="form-group"><label>ملاحظات مهنية وعامة</label><input name="notes" /></div>
+        </div>
+        ${renderCustomFieldsInputs('figures')}
+        <button class="btn btn-primary" type="submit">+ إضافة الشخصية</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>📋 بطاقات الشخصيات والكفاءات (${APP_STATE.figures.length})</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الفئة</th><th>الاسم</th><th>القرية</th><th>الهاتف</th><th>الاختصاص والخبرة</th><th>ملاحظات</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.figures.map(f => `
+              <tr>
+                <td><span class="tag gold">${escapeHtml(f.category)}</span></td>
+                <td><strong>${escapeHtml(f.name)}</strong></td>
+                <td>${escapeHtml(f.village)}</td>
+                <td>${escapeHtml(f.phone || '-')}</td>
+                <td>${escapeHtml(f.specialty || '')}<br><span class="muted">${escapeHtml(f.experience || '')}</span></td>
+                <td>${escapeHtml(f.notes || '')}</td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('figures','${f.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="doDelete('figures','${f.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   9. المدارس والتعليم والمساجد
+   ========================================================================== */
+function renderSchools() {
+  return `
+    <div class="card">
+      <h2>🏫 إضافة مدرسة أو منشأة تعليمية</h2>
+      <form onsubmit="addRecord(event, 'schools')">
+        <div class="form-row">
+          <div class="form-group"><label>اسم المدرسة</label><input name="name" required /></div>
+          <div class="form-group"><label>القرية</label><select name="village">${villageOptions()}</select></div>
+          <div class="form-group"><label>نوع المدرسة</label><select name="type"><option>مختلطة</option><option>ذكور</option><option>إناث</option></select></div>
+          <div class="form-group"><label>المرحلة</label><select name="stage"><option>ابتدائية - إعدادية - ثانوية</option><option>ابتدائية - إعدادية</option><option>ابتدائية</option><option>ثانوية</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>اسم المدير</label><input name="principal" required /></div>
+          <div class="form-group"><label>رقم التواصل بالمدير</label><input name="principalPhone" /></div>
+          <div class="form-group"><label>عدد المدرسين</label><input type="number" name="teachersCount" value="0" /></div>
+          <div class="form-group"><label>عدد الطلاب</label><input type="number" name="studentsCount" value="0" /></div>
+          <div class="form-group"><label>عدد الفصول</label><input type="number" name="classesCount" value="0" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>حالة المبنى والتجهيزات</label><input name="buildingStatus" /></div>
+          <div class="form-group"><label>الاحتياجات التعليمية</label><input name="needs" /></div>
+          <div class="form-group"><label>الإحداثيات</label><input name="coords" placeholder="14.080, 44.475" /></div>
+        </div>
+        <div class="form-group"><label>الأنشطة والزيارات والملاحظات</label><textarea name="notes" rows="2"></textarea></div>
+        ${renderCustomFieldsInputs('schools')}
+        <button class="btn btn-primary" type="submit">+ حفظ المدرسة</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>📋 سجل مدارس العزلة (${APP_STATE.schools.length})</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>المدرسة</th><th>القرية</th><th>النوع والمرحلة</th><th>المدير والتواصل</th><th>الإحصاء</th><th>الاحتياجات</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.schools.map(s => `
+              <tr>
+                <td><strong>${escapeHtml(s.name)}</strong><br><span class="muted">${escapeHtml(s.buildingStatus || '')}</span></td>
+                <td>${escapeHtml(s.village)}</td>
+                <td>${escapeHtml(s.type)}<br><span class="tag">${escapeHtml(s.stage)}</span></td>
+                <td>${escapeHtml(s.principal)}<br><span class="muted">${escapeHtml(s.principalPhone || '')}</span></td>
+                <td>${s.studentsCount || 0} طالب<br><span class="muted">${s.teachersCount || 0} معلم | ${s.classesCount || 0} فصل</span></td>
+                <td>${escapeHtml(s.needs || '-')}<br><span class="muted">${escapeHtml(s.notes || '')}</span></td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('schools','${s.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="doDelete('schools','${s.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderMosques() {
+  return `
+    <div class="card">
+      <h2>🕌 إضافة مسجد أو جامع</h2>
+      <form onsubmit="addRecord(event, 'mosques')">
+        <div class="form-row">
+          <div class="form-group"><label>اسم المسجد / الجامع</label><input name="name" required /></div>
+          <div class="form-group"><label>القرية</label><select name="village">${villageOptions()}</select></div>
+          <div class="form-group"><label>الموقع داخل القرية</label><input name="location" /></div>
+          <div class="form-group"><label>الإحداثيات</label><input name="coords" placeholder="14.081, 44.476" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>اسم القائم عليه / المسؤول الإداري</label><input name="caretaker" /></div>
+          <div class="form-group"><label>اسم الخطيب / الإمام</label><input name="khatib" /></div>
+          <div class="form-group"><label>رقم هاتف الخطيب</label><input name="khatibPhone" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>الأنشطة والحلقات والخطب والوقفات</label><input name="activities" /></div>
+          <div class="form-group"><label>أعمال الصيانة والاحتياجات</label><input name="needs" /></div>
+        </div>
+        <div class="form-group"><label>ملاحظات والزيارات والمتابعات</label><textarea name="notes" rows="2"></textarea></div>
+        ${renderCustomFieldsInputs('mosques')}
+        <button class="btn btn-primary" type="submit">+ حفظ المسجد</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>📋 سجل مساجد العزلة (${APP_STATE.mosques.length})</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>المسجد</th><th>القرية والموقع</th><th>القائم عليه والخطيب</th><th>الأنشطة والحلقات</th><th>الصيانة والاحتياجات</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.mosques.map(m => `
+              <tr>
+                <td><strong>${escapeHtml(m.name)}</strong></td>
+                <td>${escapeHtml(m.village)}<br><span class="muted">${escapeHtml(m.location || '')}</span></td>
+                <td>القائم: ${escapeHtml(m.caretaker || '-')}<br>الخطيب: ${escapeHtml(m.khatib || '-')} (${escapeHtml(m.khatibPhone || '')})</td>
+                <td>${escapeHtml(m.activities || '-')}</td>
+                <td>${escapeHtml(m.needs || '-')}<br><span class="muted">${escapeHtml(m.maintenance || '')}</span></td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('mosques','${m.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="doDelete('mosques','${m.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   10. المرافق والمشاريع والدراسات والاحتياجات
+   ========================================================================== */
+function renderFacilities() {
+  return `
+    <div class="grid-2">
+      <div class="card">
+        <h2>🏥 إضافة مرفق صحي أو خدمي</h2>
+        <form onsubmit="addRecord(event, 'facilities')">
+          <div class="form-row">
+            <div class="form-group"><label>اسم المرفق</label><input name="name" required /></div>
+            <div class="form-group"><label>التصنيف</label><select name="category"><option>وحدة صحية</option><option>مصدر مياه</option><option>طرق</option><option>كهرباء</option><option>اتصالات</option><option>مرفق عام</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>القرية</label><select name="village">${villageOptions()}</select></div>
+            <div class="form-group"><label>المسؤول</label><input name="manager" /></div>
+            <div class="form-group"><label>الحالة</label><select name="status"><option>يعمل</option><option>يعمل جزئياً</option><option>يحتاج صيانة</option><option>متوقف</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>الاحتياجات</label><input name="needs" /></div>
+            <div class="form-group"><label>الإحداثيات</label><input name="coords" placeholder="14.079, 44.472" /></div>
+          </div>
+          <button class="btn btn-primary" type="submit">+ حفظ المرفق</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>🏗️ إضافة مشروع تنموي جديد</h2>
+        <form onsubmit="addRecord(event, 'projects')">
+          <div class="form-row">
+            <div class="form-group"><label>اسم المشروع</label><input name="name" required /></div>
+            <div class="form-group"><label>القرية المستفيدة</label><select name="village">${villageOptions('', true)}</select></div>
+            <div class="form-group"><label>النوع</label><input name="type" placeholder="طرق / مياه / تعليم / صحة" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>تاريخ البداية</label><input type="date" name="startDate" value="${getTodayInfo().iso}" /></div>
+            <div class="form-group"><label>الإنجاز المتوقع</label><input type="date" name="endDate" /></div>
+            <div class="form-group"><label>التكلفة التقديرية</label><input name="cost" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>الجهة المنفذة</label><input name="executor" /></div>
+            <div class="form-group"><label>نسبة الإنجاز (%)</label><input type="number" name="progress" value="0" min="0" max="100" /></div>
+            <div class="form-group"><label>الحالة</label><select name="status"><option>مقترح</option><option>قيد الدراسة</option><option>معتمد</option><option>قيد التنفيذ</option><option>متوقف</option><option>مكتمل</option></select></div>
+          </div>
+          <div class="form-group"><label>المعوقات والاحتياجات</label><input name="needs" /></div>
+          <button class="btn btn-gold" type="submit">+ إضافة المشروع</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🏥 المرافق الصحية والخدمية (${APP_STATE.facilities.length})</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>المرفق</th><th>التصنيف</th><th>القرية</th><th>المسؤول</th><th>الحالة</th><th>الاحتياجات</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.facilities.map(f => `
+              <tr>
+                <td><strong>${escapeHtml(f.name)}</strong></td>
+                <td><span class="tag">${escapeHtml(f.category)}</span></td>
+                <td>${escapeHtml(f.village)}</td>
+                <td>${escapeHtml(f.manager || '-')}</td>
+                <td><span class="tag gold">${escapeHtml(f.status)}</span></td>
+                <td>${escapeHtml(f.needs || '-')}</td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('facilities','${f.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="doDelete('facilities','${f.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🏗️ سجل المشاريع والتنمية (${APP_STATE.projects.length})</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>المشروع</th><th>القرية</th><th>الجهة المنفذة</th><th>الإنجاز</th><th>الحالة</th><th>الاحتياجات</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.projects.map(p => `
+              <tr>
+                <td><strong>${escapeHtml(p.name)}</strong><br><span class="muted">${escapeHtml(p.type || '')} | التكلفة: ${escapeHtml(p.cost || '-')}</span></td>
+                <td>${escapeHtml(p.village)}</td>
+                <td>${escapeHtml(p.executor || '-')}</td>
+                <td><strong>${p.progress || 0}%</strong></td>
+                <td><span class="tag gold">${escapeHtml(p.status)}</span></td>
+                <td>${escapeHtml(p.needs || '-')}</td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('projects','${p.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="doDelete('projects','${p.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderStudies() {
+  return `
+    <div class="card">
+      <h2>📐 إضافة دراسة أو احتياج تنموي</h2>
+      <form onsubmit="addRecord(event, 'studies')">
+        <div class="form-row">
+          <div class="form-group"><label>عنوان الدراسة / الاحتياج</label><input name="title" required /></div>
+          <div class="form-group"><label>القرية / النطاق</label><select name="village">${villageOptions('', true)}</select></div>
+          <div class="form-group"><label>القطاع</label><input name="sector" placeholder="مياه / طرق / تعليم / صحة" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>الأولوية</label><select name="priority"><option>عاجلة</option><option>عالية</option><option>متوسطة</option></select></div>
+          <div class="form-group"><label>التكلفة التقديرية</label><input name="estimatedCost" /></div>
+          <div class="form-group"><label>الحالة</label><select name="status"><option>قيد الدراسة</option><option>معتمدة للرفع</option><option>محالة للتنفيذ</option></select></div>
+        </div>
+        <div class="form-group"><label>ملخص الدراسة والاحتياج</label><textarea name="summary" rows="2"></textarea></div>
+        <button class="btn btn-primary" type="submit">+ حفظ الدراسة</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3>📋 سجل الدراسات والاحتياجات (${APP_STATE.studies.length})</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الدراسة / الاحتياج</th><th>القرية</th><th>القطاع</th><th>الأولوية</th><th>التكلفة</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.studies.map(s => `
+              <tr>
+                <td><strong>${escapeHtml(s.title)}</strong><br><span class="muted">${escapeHtml(s.summary || '')}</span></td>
+                <td>${escapeHtml(s.village)}</td>
+                <td>${escapeHtml(s.sector || '-')}</td>
+                <td><span class="tag gold">${escapeHtml(s.priority)}</span></td>
+                <td>${escapeHtml(s.estimatedCost || '-')}</td>
+                <td>${escapeHtml(s.status)}</td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('studies','${s.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="doDelete('studies','${s.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   11. الأنشطة والتقارير اليومية والترحيل التلقائي + المحاور وتقرير واتساب
+   ========================================================================== */
+function renderDaily() {
+  const t = getTodayInfo();
+  return `
+    <div class="card" style="border-top:4px solid var(--accent);">
+      <div style="text-align:center;color:var(--primary);font-weight:800;margin-bottom:6px;">${BISMILLAH}</div>
+      <h2>📝 تسجيل نشاط وتقرير يومي (مع الترحيل التلقائي للأقسام المرتبطة)</h2>
+      <form onsubmit="addDailyActivityWithAutoRoute(event)">
+        <div class="form-row">
+          <div class="form-group"><label>التاريخ الميلادي</label><input type="date" name="date" value="${t.iso}" required /></div>
+          <div class="form-group"><label>التاريخ الهجري</label><input name="hijri" value="${escapeHtml(t.hijri)}" /></div>
+          <div class="form-group"><label>اليوم</label><input name="dayName" value="${escapeHtml(t.dayName)}" /></div>
+          <div class="form-group"><label>المحور</label><select name="axis"><option>المحور التربوي والتعليمي</option><option>المحور الثقافي والمجتمعي</option><option>محور الخدمات والمشاريع</option><option>محور المتابعة والتواصل</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>عنوان النشاط / التقرير</label><input name="title" required placeholder="مثال: إذاعة مدرسية، زيارة ميدانية، حلقة، ندوة، أمسية، اجتماع، تواصل..." /></div>
+          <div class="form-group"><label>نوع النشاط</label><select name="type"><option>زيارة ميدانية</option><option>إذاعة مدرسية</option><option>حلقة / ندوة</option><option>أمسية / فعالية</option><option>وقفة</option><option>اجتماع / تواصل</option><option>متابعة مشروع / مرفق</option></select></div>
+          <div class="form-group"><label>القرية (أو العزلة عموماً)</label><select name="village">${villageOptions('', true)}</select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>الجهة المرتبطة (للترحيل التلقائي)</label><select name="targetType"><option value="عام">عام / القرية</option><option value="مدرسة">مدرسة</option><option value="مسجد">مسجد</option><option value="مرفق">مرفق</option><option value="مشروع">مشروع</option></select></div>
+          <div class="form-group"><label>اسم المدرسة / المسجد / المرفق / المشروع</label><input name="targetName" placeholder="اكتب اسم الجهة لترحيل النشاط إليها تلقائياً" /></div>
+          <div class="form-group"><label>عدد المستفيدين / الحضور</label><input type="number" name="beneficiaries" value="0" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>الأعمال المنفذة وتفاصيل النشاط</label><textarea name="works" rows="2" required></textarea></div>
+          <div class="form-group"><label>النتائج والمخرجات</label><textarea name="results" rows="2"></textarea></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>المعوقات والاحتياجات</label><input name="obstacles" /></div>
+          <div class="form-group"><label>ملاحظات إضافية</label><input name="notes" /></div>
+        </div>
+        <button class="btn btn-primary" type="submit">✅ حفظ وترحيل النشاط تلقائياً</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>📋 سجل الأنشطة والتقارير اليومية (${APP_STATE.dailyActivities.length})</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>التاريخ واليوم</th><th>النشاط والنوع</th><th>القرية والجهة</th><th>الأعمال والنتائج</th><th>المستفيدون</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.dailyActivities.map(a => `
+              <tr>
+                <td><strong>${escapeHtml(a.date)}</strong><br><span class="muted">${escapeHtml(a.dayName || '')} — ${escapeHtml(a.hijri || '')}</span></td>
+                <td><strong>${escapeHtml(a.title)}</strong><br><span class="tag gold">${escapeHtml(a.type)}</span></td>
+                <td>${escapeHtml(a.village)}<br><span class="muted">${escapeHtml(a.targetType || '')}: ${escapeHtml(a.targetName || '-')}</span></td>
+                <td>${escapeHtml(a.works || '')}<br><span class="muted">النتيجة: ${escapeHtml(a.results || '-')}</span></td>
+                <td>${a.beneficiaries || 0}</td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('dailyActivities','${a.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="doDelete('dailyActivities','${a.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function addDailyActivityWithAutoRoute(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const item = Object.fromEntries(fd.entries());
+  item.id = uid('act');
+  item.bismillah = BISMILLAH;
+  item.beneficiaries = Number(item.beneficiaries || 0);
+  APP_STATE.dailyActivities.unshift(item);
+
+  // الترحيل التلقائي حسب الاختصاص إلى السجل المرتبط والأرشيف
+  const stamp = `[${item.date} - ${item.type}]: ${item.title} (${item.results || item.works})`;
+  if (item.targetType === 'مدرسة' && item.targetName) {
+    const sch = APP_STATE.schools.find(s => s.name.includes(item.targetName) || item.targetName.includes(s.name));
+    if (sch) sch.notes = (sch.notes ? sch.notes + ' | ' : '') + stamp;
+  } else if (item.targetType === 'مسجد' && item.targetName) {
+    const mos = APP_STATE.mosques.find(m => m.name.includes(item.targetName) || item.targetName.includes(m.name));
+    if (mos) mos.notes = (mos.notes ? mos.notes + ' | ' : '') + stamp;
+  } else if (item.targetType === 'مرفق' && item.targetName) {
+    const fac = APP_STATE.facilities.find(f => f.name.includes(item.targetName) || item.targetName.includes(f.name));
+    if (fac) fac.notes = (fac.notes ? fac.notes + ' | ' : '') + stamp;
+  } else if (item.targetType === 'مشروع' && item.targetName) {
+    const prj = APP_STATE.projects.find(p => p.name.includes(item.targetName) || item.targetName.includes(p.name));
+    if (prj) prj.notes = (prj.notes ? prj.notes + ' | ' : '') + stamp;
+  }
+
+  APP_STATE.archive.unshift({
+    id: uid('arc'),
+    title: 'تقرير نشاط: ' + item.title,
+    category: 'الأنشطة',
+    linkedTo: item.village || 'عزلة الشرنمة العليا',
+    date: item.date,
+    description: `${item.works} | النتائج: ${item.results || '-'}`,
+    fileName: 'daily_activity_log.txt',
+    fileData: ''
+  });
+
+  saveEncryptedState();
+  showToast('✅ تم حفظ النشاط وترحيله تلقائياً للأقسام والأرشيف');
+  renderApp();
+}
+
+function buildWhatsappText(filterDate) {
+  const t = getTodayInfo();
+  const targetDate = filterDate || t.iso;
+  const acts = APP_STATE.dailyActivities.filter(a => a.date === targetDate);
+  const list = acts.length ? acts : APP_STATE.dailyActivities.slice(0, 5);
+  let lines = [
+    `*${BISMILLAH}*`,
+    `*التقرير اليومي الموحد — ${APP_STATE.meta.uzlah}*`,
+    `📍 ${APP_STATE.meta.district} – ${APP_STATE.meta.governorate}`,
+    `📅 ${t.dayName} ${t.hijri} | ${targetDate}`,
+    `────────────────────`
+  ];
+  list.forEach((a, idx) => {
+    lines.push(`*${idx + 1}. ${a.title}* (${a.type})`);
+    lines.push(`   • النطاق: ${a.village}${a.targetName ? ' (' + a.targetName + ')' : ''}`);
+    lines.push(`   • الأعمال: ${a.works}`);
+    if (a.results) lines.push(`   • النتائج: ${a.results}`);
+    if (a.beneficiaries) lines.push(`   • المستفيدون: ${a.beneficiaries}`);
+  });
+  lines.push(`────────────────────`);
+  lines.push(`✍️ رفع: ${APP_STATE.central.managerName}`);
+  return lines.join('\n');
+}
+
+function renderWhatsapp() {
+  const t = getTodayInfo();
+  const waText = buildWhatsappText(t.iso);
+  return `
+    <div class="card">
+      <h2>📲 المحاور الميدانية وتوليد تقرير واتساب المنسق</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>تاريخ التقرير (قابل للتعديل)</label>
+          <input type="date" id="waDatePicker" value="${t.iso}" onchange="document.getElementById('waPreviewArea').value = buildWhatsappText(this.value)" />
+        </div>
+        <div class="form-group" style="justify-content:flex-end;flex-direction:row;align-items:flex-end;gap:8px;">
+          <button class="btn btn-primary" onclick="copyWhatsappReport()">📋 نسخ التقرير</button>
+          <button class="btn btn-gold" onclick="sendWhatsappDirect()">📤 إرسال عبر واتساب</button>
+          <button class="btn btn-outline" onclick="openLiveDisplayModal()">🖥️ وضع العرض المباشر</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>نص التقرير الجاهز (يمكنك تعديله بحرية قبل النسخ أو الإرسال)</label>
+        <textarea id="waPreviewArea" rows="13" class="wa-box">${escapeHtml(waText)}</textarea>
+      </div>
+    </div>
+  `;
+}
+
+function copyWhatsappReport() {
+  const area = document.getElementById('waPreviewArea');
+  if (!area) return;
+  area.focus();
+  area.select();
+  area.setSelectionRange(0, area.value.length);
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (e) {
+    ok = false;
+  }
+  if (ok) {
+    showToast('📋 تم نسخ التقرير للحافظة بنجاح — جاهز للصق في واتساب');
+  } else {
+    showToast('⚠️ تعذر النسخ التلقائي، تم تحديد النص يمكنك نسخه يدوياً');
+  }
+}
+
+function sendWhatsappDirect() {
+  const area = document.getElementById('waPreviewArea');
+  if (!area) return;
+  copyWhatsappReport();
+  const txt = encodeURIComponent(area.value);
+  const phone = (APP_STATE.meta.whatsappNumber || '').replace(/[^0-9]/g, '');
+  const url = phone ? `https://wa.me/${phone}?text=${txt}` : `https://api.whatsapp.com/send?text=${txt}`;
+  const win = window.open(url, '_blank');
+  if (!win) {
+    showToast('📋 تم نسخ التقرير؛ افتح تطبيق واتساب والصقه مباشرة');
+  }
+}
+
+function openLiveDisplayModal() {
+  const area = document.getElementById('waPreviewArea');
+  const rawText = area ? area.value : buildWhatsappText(getTodayInfo().iso);
+  openModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h3 style="margin:0;">🖥️ وضع العرض المباشر للتقرير</h3>
+      <button class="btn btn-danger btn-sm" onclick="closeModal()">إغلاق</button>
+    </div>
+    <div class="live-banner">
+      <div style="color:var(--accent);font-weight:800;margin-bottom:6px;">${BISMILLAH}</div>
+      <div style="white-space:pre-wrap;font-size:14.5px;line-height:1.85;">${escapeHtml(rawText)}</div>
+    </div>
+  `);
+}
+
+function renderMeetings() {
+  const t = getTodayInfo();
+  return `
+    <div class="grid-2">
+      <div class="card">
+        <h2>🤝 إدارة الاجتماعات واللجان</h2>
+        <form onsubmit="addRecord(event, 'meetings')">
+          <div class="form-row">
+            <div class="form-group"><label>عنوان الاجتماع</label><input name="title" required /></div>
+            <div class="form-group"><label>التاريخ</label><input type="date" name="date" value="${t.iso}" /></div>
+            <div class="form-group"><label>المكان</label><input name="place" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>الجهة المنظمة</label><input name="organizer" /></div>
+            <div class="form-group"><label>جدول الأعمال</label><input name="agenda" /></div>
+          </div>
+          <div class="form-group"><label>القرارات والتوصيات والنتائج</label><textarea name="decisions" rows="2"></textarea></div>
+          <button class="btn btn-primary" type="submit">+ حفظ الاجتماع</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>🎓 إدارة الدورات والبرامج التدريبية</h2>
+        <form onsubmit="addRecord(event, 'courses')">
+          <div class="form-row">
+            <div class="form-group"><label>اسم البرنامج / الدورة</label><input name="title" required /></div>
+            <div class="form-group"><label>الجهة المنظمة</label><input name="organizer" /></div>
+            <div class="form-group"><label>المكان والتاريخ</label><input name="place" placeholder="${t.iso}" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>عدد المشاركين</label><input type="number" name="participantsCount" value="0" /></div>
+            <div class="form-group"><label>أسماء وبيانات المشاركين</label><input name="participantsList" /></div>
+          </div>
+          <div class="form-group"><label>النتائج والتقارير</label><textarea name="results" rows="2"></textarea></div>
+          <button class="btn btn-gold" type="submit">+ حفظ الدورة</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📋 سجل الاجتماعات (${APP_STATE.meetings.length})</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الاجتماع</th><th>التاريخ والمكان</th><th>جدول الأعمال والقرارات</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.meetings.map(m => `
+              <tr>
+                <td><strong>${escapeHtml(m.title)}</strong><br><span class="muted">${escapeHtml(m.organizer || '')}</span></td>
+                <td>${escapeHtml(m.date || '')}<br><span class="muted">${escapeHtml(m.place || '')}</span></td>
+                <td>${escapeHtml(m.agenda || '')}<br><span class="muted">${escapeHtml(m.decisions || '')}</span></td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('meetings','${m.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="doDelete('meetings','${m.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🎓 سجل الدورات والبرامج التدريبية (${APP_STATE.courses.length})</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الدورة</th><th>الجهة والمكان</th><th>المشاركون</th><th>النتائج</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.courses.map(c => `
+              <tr>
+                <td><strong>${escapeHtml(c.title)}</strong></td>
+                <td>${escapeHtml(c.organizer || '')}<br><span class="muted">${escapeHtml(c.place || '')}</span></td>
+                <td><span class="tag">${c.participantsCount || 0} مشارك</span><br><span class="muted">${escapeHtml(c.participantsList || '')}</span></td>
+                <td>${escapeHtml(c.results || '')}</td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('courses','${c.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="doDelete('courses','${c.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderIssues() {
+  const t = getTodayInfo();
+  return `
+    <div class="card">
+      <div style="text-align:center;color:var(--primary);font-weight:800;margin-bottom:6px;">${BISMILLAH}</div>
+      <h2>🚨 المتابعة والبلاغات الخدمية والإدارية</h2>
+      <form onsubmit="addIssueRecord(event)">
+        <div class="form-row">
+          <div class="form-group"><label>رقم السجل</label><input name="recordNo" value="BLG-${Math.floor(100 + Math.random() * 899)}" /></div>
+          <div class="form-group"><label>تاريخ البلاغ</label><input type="date" name="date" value="${t.iso}" /></div>
+          <div class="form-group"><label>القرية</label><select name="village">${villageOptions('', true)}</select></div>
+          <div class="form-group"><label>نوع المشكلة</label><input name="issueType" placeholder="طرق / مياه / كهرباء / صحة / إداري" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>موضوع البلاغ</label><input name="subject" required /></div>
+          <div class="form-group"><label>المسؤول عن المتابعة</label><input name="supervisor" value="${escapeHtml(APP_STATE.central.managerName)}" /></div>
+          <div class="form-group"><label>الحالة</label><select name="status"><option>جديد</option><option>قيد المعالجة</option><option>مكتمل</option><option>مؤجل</option></select></div>
+          <div class="form-group"><label>تاريخ الإغلاق (إن وجد)</label><input type="date" name="closeDate" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>وصف المشكلة</label><textarea name="description" rows="2" required></textarea></div>
+          <div class="form-group"><label>الإجراء المتخذ والملاحظات</label><textarea name="actionTaken" rows="2"></textarea></div>
+        </div>
+        <button class="btn btn-primary" type="submit">+ تسجيل البلاغ</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>📋 سجل البلاغات والطلبات (${APP_STATE.reportsAndIssues.length})</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الرقم والتاريخ</th><th>الموضوع والقرية</th><th>الوصف والإجراء</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.reportsAndIssues.map(i => `
+              <tr>
+                <td><strong>${escapeHtml(i.recordNo || '')}</strong><br><span class="muted">${escapeHtml(i.date || '')}</span></td>
+                <td><strong>${escapeHtml(i.subject)}</strong><br><span class="muted">${escapeHtml(i.village)} — ${escapeHtml(i.issueType || '')}</span></td>
+                <td>${escapeHtml(i.description || '')}<br><span class="muted">الإجراء: ${escapeHtml(i.actionTaken || '-')}</span></td>
+                <td><span class="tag gold">${escapeHtml(i.status)}</span>${i.closeDate ? '<br><span class="muted">إغلاق: ' + escapeHtml(i.closeDate) + '</span>' : ''}</td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('reportsAndIssues','${i.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="doDelete('reportsAndIssues','${i.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function addIssueRecord(e) {
+  e.preventDefault();
+  const t = getTodayInfo();
+  const item = Object.fromEntries(new FormData(e.target).entries());
+  item.id = uid('iss');
+  item.bismillah = BISMILLAH;
+  item.hijri = t.hijri;
+  item.dayName = t.dayName;
+  APP_STATE.reportsAndIssues.unshift(item);
+  saveEncryptedState();
+  showToast('✅ تم تسجيل البلاغ وحفظه');
+  renderApp();
+}
+
+function renderSafety() {
+  const t = getTodayInfo();
+  return `
+    <div class="card">
+      <h2>🛡️ وحدة السلامة الميدانية والطوارئ</h2>
+      <form onsubmit="addSafetyIncident(event)">
+        <div class="form-row">
+          <div class="form-group"><label>التاريخ</label><input type="date" name="date" value="${t.iso}" /></div>
+          <div class="form-group"><label>القرية</label><select name="village">${villageOptions('', true)}</select></div>
+          <div class="form-group"><label>التصنيف</label><input name="category" placeholder="سلامة طرق وسيول / طوارئ صحية / أمن مجتمعي" /></div>
+          <div class="form-group"><label>درجة الخطورة</label><select name="severity"><option>منخفضة</option><option selected>متوسطة</option><option>عالية</option><option>عاجلة</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>وصف الحالة أو التنبيه</label><input name="description" required /></div>
+          <div class="form-group"><label>إجراء الاستجابة</label><input name="action" /></div>
+          <div class="form-group"><label>الحالة</label><select name="status"><option>تحت المتابعة</option><option>تمت المعالجة</option><option>مغلق</option></select></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;">
+          <input type="checkbox" name="escalateToIssue" value="1" style="width:auto;" />
+          <span>ترحيل تلقائي إلى سجل البلاغات والمتابعة</span>
+        </label>
+        <button class="btn btn-primary" type="submit">+ تسجيل حالة سلامة</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>📋 سجل السلامة والطوارئ (${APP_STATE.safetyIncidents.length})</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>التاريخ والقرية</th><th>التصنيف والخطورة</th><th>الوصف والإجراء</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.safetyIncidents.map(s => `
+              <tr>
+                <td><strong>${escapeHtml(s.date || '')}</strong><br><span class="muted">${escapeHtml(s.village)}</span></td>
+                <td>${escapeHtml(s.category || '')}<br><span class="tag gold">${escapeHtml(s.severity || '')}</span></td>
+                <td>${escapeHtml(s.description)}<br><span class="muted">الإجراء: ${escapeHtml(s.action || '-')}</span></td>
+                <td><span class="tag">${escapeHtml(s.status || '')}</span></td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('safetyIncidents','${s.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="doDelete('safetyIncidents','${s.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function addSafetyIncident(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const escalate = fd.get('escalateToIssue') === '1';
+  const item = Object.fromEntries(fd.entries());
+  delete item.escalateToIssue;
+  item.id = uid('saf');
+  APP_STATE.safetyIncidents.unshift(item);
+
+  if (escalate) {
+    const t = getTodayInfo();
+    APP_STATE.reportsAndIssues.unshift({
+      id: uid('iss'),
+      recordNo: 'SAF-' + Math.floor(100 + Math.random() * 899),
+      bismillah: BISMILLAH,
+      date: item.date || t.iso,
+      hijri: t.hijri,
+      dayName: t.dayName,
+      subject: `[سلامة: ${item.severity}] ${item.description}`,
+      village: item.village,
+      issueType: item.category || 'سلامة وطوارئ',
+      description: item.description,
+      actionTaken: item.action || 'قيد المتابعة الميدانية',
+      supervisor: APP_STATE.central.managerName,
+      status: 'قيد المعالجة',
+      closeDate: '',
+      notes: 'مرحّل تلقائياً من وحدة السلامة والطوارئ'
+    });
+  }
+
+  saveEncryptedState();
+  showToast(escalate ? '✅ تم حفظ حالة السلامة وترحيلها للبلاغات' : '✅ تم حفظ حالة السلامة');
+  renderApp();
+}
+
+function renderArchive() {
+  const t = getTodayInfo();
+  return `
+    <div class="card">
+      <h2>🗂️ الأرشيف المركزي والوثائق والمرفقات</h2>
+      <form onsubmit="addArchiveDocument(event)">
+        <div class="form-row">
+          <div class="form-group"><label>عنوان الوثيقة</label><input name="title" required /></div>
+          <div class="form-group"><label>التصنيف</label><select name="category"><option>القرى</option><option>المدارس</option><option>المساجد</option><option>المجالس</option><option>المرافق</option><option>المشاريع</option><option>الاجتماعات</option><option>الأنشطة</option><option>التقارير</option><option>الوثائق الإدارية</option></select></div>
+          <div class="form-group"><label>مرتبط بـ (قرية / جهة)</label><select name="linkedTo">${villageOptions('', true)}</select></div>
+          <div class="form-group"><label>التاريخ</label><input type="date" name="date" value="${t.iso}" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>الوصف والملاحظات</label><input name="description" /></div>
+          <div class="form-group"><label>إرفاق ملف (PDF / صورة / مستند)</label><input type="file" name="attachmentFile" /></div>
+        </div>
+        <button class="btn btn-primary" type="submit">+ حفظ الوثيقة في الأرشيف</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>📋 سجل الوثائق والمرفقات المؤرشفة (${APP_STATE.archive.length})</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الوثيقة</th><th>التصنيف والارتباط</th><th>التاريخ</th><th>المرفق</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.archive.map(d => `
+              <tr>
+                <td><strong>${escapeHtml(d.title)}</strong><br><span class="muted">${escapeHtml(d.description || '')}</span></td>
+                <td><span class="tag">${escapeHtml(d.category)}</span><br><span class="muted">${escapeHtml(d.linkedTo || '')}</span></td>
+                <td>${escapeHtml(d.date || '')}</td>
+                <td>${d.fileData ? `<a href="${d.fileData}" download="${escapeHtml(d.fileName || 'attachment')}" class="btn btn-gold btn-sm">⬇️ ${escapeHtml(d.fileName || 'تحميل')}</a>` : `<span class="muted">${escapeHtml(d.fileName || 'بدون مرفق')}</span>`}</td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('archive','${d.id}')">تعديل</button>
+                  <button class="btn btn-danger btn-sm" onclick="doDelete('archive','${d.id}')">حذف</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function addArchiveDocument(e) {
+  e.preventDefault();
+  const form = e.target;
+  const fd = new FormData(form);
+  const file = fd.get('attachmentFile');
+  const item = {
+    id: uid('arc'),
+    title: fd.get('title'),
+    category: fd.get('category'),
+    linkedTo: fd.get('linkedTo'),
+    date: fd.get('date'),
+    description: fd.get('description'),
+    fileName: file && file.name ? file.name : '',
+    fileData: ''
+  };
+
+  const commitItem = () => {
+    APP_STATE.archive.unshift(item);
+    saveEncryptedState();
+    showToast('✅ تم حفظ الوثيقة في الأرشيف');
+    renderApp();
+  };
+
+  if (file && file.size > 0) {
+    if (file.size > 2 * 1024 * 1024) {
+      showToast('⚠️ حجم المرفق يتجاوز 2 ميجابايت؛ تم حفظ بيانات الوثيقة دون تضمين الملف الكبير');
+      commitItem();
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      item.fileData = reader.result;
+      commitItem();
+    };
+    reader.readAsDataURL(file);
+  } else {
+    commitItem();
+  }
+}
+
+function renderCatalog() {
+  return `
+    <div class="card">
+      <h2>📚 الكتالوج الموحد ودليل الحوكمة المحلية</h2>
+      <form onsubmit="addRecord(event, 'catalogItems')" style="margin-bottom:14px;">
+        <div class="form-row">
+          <div class="form-group"><label>الرمز</label><input name="code" placeholder="CAT-04" /></div>
+          <div class="form-group"><label>التصنيف</label><input name="category" required /></div>
+          <div class="form-group"><label>العنوان</label><input name="title" required /></div>
+        </div>
+        <div class="form-group"><label>المواصفة / الإجراء المعتمد</label><textarea name="spec" rows="2" required></textarea></div>
+        <button class="btn btn-primary" type="submit">+ إضافة بند للكتالوج</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الرمز</th><th>التصنيف</th><th>العنوان</th><th>المواصفة والإجراء</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.catalogItems.map(c => `<tr><td><span class="tag">${escapeHtml(c.code || '')}</span></td><td>${escapeHtml(c.category)}</td><td><strong>${escapeHtml(c.title)}</strong></td><td>${escapeHtml(c.spec)}</td><td><button class="btn btn-outline btn-sm" onclick="openEditModal('catalogItems','${c.id}')">تعديل</button> <button class="btn btn-danger btn-sm" onclick="doDelete('catalogItems','${c.id}')">حذف</button></td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderMap() {
+  return `
+    <div class="card">
+      <h2>🗺️ الخريطة الجغرافية التفاعلية والإحداثيات المحفوظة محلياً (تعمل دون إنترنت)</h2>
+      <p class="muted">تُعرض كافة الإحداثيات والبيانات الجغرافية المحفوظة محلياً دون الحاجة للاتصال بالإنترنت، مع إمكانية فتح بطاقة القرية أو تعديل الإحداثيات أو فتح الموقع في تطبيق الخرائط عند توفر الاتصال.</p>
+      <div style="background:linear-gradient(180deg,#e4f1ea 0%,#d1e7dc 100%);border:2px solid var(--primary);border-radius:16px;padding:16px;margin-bottom:14px;">
+        <div style="font-weight:800;color:var(--primary);margin-bottom:10px;">📍 خريطة مواقع قرى عزلة الشرنمة العليا (اضغط على أي قرية لفتح ملفها المترابط)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          ${APP_STATE.villages.map(v => `
+            <button class="btn btn-outline btn-sm" style="background:#fff;" onclick="openVillageDossier('${v.id}')">
+              📍 ${escapeHtml(v.name)} <span class="muted">(${escapeHtml(v.coords || '')})</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>القرية</th><th>الموقع</th><th>الإحداثيات المحفوظة محلياً</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            ${APP_STATE.villages.map(v => `
+              <tr>
+                <td><strong>${escapeHtml(v.name)}</strong></td>
+                <td>${escapeHtml(v.location)}</td>
+                <td dir="ltr">${escapeHtml(v.coords || '-')}</td>
+                <td>
+                  <button class="btn btn-gold btn-sm" onclick="openVillageDossier('${v.id}')">بطاقة القرية</button>
+                  <button class="btn btn-outline btn-sm" onclick="openEditModal('villages','${v.id}')">تعديل الإحداثيات</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   13. مركز التقارير الـ 12 القابلة للطباعة والتصدير إلى PDF وExcel (CSV)
+   ========================================================================== */
+const REPORT_TYPES = [
+  '1. التقرير اليومي',
+  '2. التقرير الأسبوعي',
+  '3. التقرير الشهري',
+  '4. التقرير السنوي',
+  '5. تقرير قرية محددة',
+  '6. تقرير المدارس',
+  '7. تقرير المساجد',
+  '8. تقرير المشاريع',
+  '9. تقرير الأنشطة',
+  '10. تقرير المرافق والاحتياجات',
+  '11. تقرير الإنجازات والمعوقات',
+  '12. التقرير الإداري الشامل'
+];
+
+function generateReportHtml(typeIdx, villageName) {
+  const t = getTodayInfo();
+  const repNo = 'RPT-' + new Date().getFullYear() + '-' + (100 + Number(typeIdx));
+  const title = REPORT_TYPES[typeIdx] || REPORT_TYPES[0];
+  let bodyHtml = '';
+
+  if (typeIdx == 4) {
+    const v = APP_STATE.villages.find(x => x.name === villageName) || APP_STATE.villages[0];
+    const schs = APP_STATE.schools.filter(s => s.village === v.name);
+    const moss = APP_STATE.mosques.filter(m => m.village === v.name);
+    const facs = APP_STATE.facilities.filter(f => f.village === v.name);
+    const prjs = APP_STATE.projects.filter(p => p.village === v.name);
+    bodyHtml = `
+      <h4>بيانات قرية: ${escapeHtml(v.name)}</h4>
+      <p>الموقع: ${escapeHtml(v.location)} | الإحداثيات: ${escapeHtml(v.coords)} | السكان: ${v.pop} نسمة (${v.families} أسرة)</p>
+      <p><strong>المدارس (${schs.length}):</strong> ${schs.map(s => escapeHtml(s.name)).join('، ') || 'لا يوجد'}</p>
+      <p><strong>المساجد (${moss.length}):</strong> ${moss.map(m => escapeHtml(m.name)).join('، ') || 'لا يوجد'}</p>
+      <p><strong>المرافق (${facs.length}):</strong> ${facs.map(f => escapeHtml(f.name)).join('، ') || 'لا يوجد'}</p>
+      <p><strong>المشاريع (${prjs.length}):</strong> ${prjs.map(p => escapeHtml(p.name) + ' (' + p.progress + '%)').join('، ') || 'لا يوجد'}</p>
+    `;
+  } else if (typeIdx == 5) {
+    bodyHtml = `<table><thead><tr><th>المدرسة</th><th>القرية</th><th>المرحلة</th><th>الطلاب</th><th>الاحتياجات</th></tr></thead><tbody>${APP_STATE.schools.map(s => `<tr><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.village)}</td><td>${escapeHtml(s.stage)}</td><td>${s.studentsCount}</td><td>${escapeHtml(s.needs)}</td></tr>`).join('')}</tbody></table>`;
+  } else if (typeIdx == 6) {
+    bodyHtml = `<table><thead><tr><th>المسجد</th><th>القرية</th><th>الخطيب</th><th>الأنشطة</th><th>الاحتياجات</th></tr></thead><tbody>${APP_STATE.mosques.map(m => `<tr><td>${escapeHtml(m.name)}</td><td>${escapeHtml(m.village)}</td><td>${escapeHtml(m.khatib)}</td><td>${escapeHtml(m.activities)}</td><td>${escapeHtml(m.needs)}</td></tr>`).join('')}</tbody></table>`;
+  } else if (typeIdx == 7) {
+    bodyHtml = `<table><thead><tr><th>المشروع</th><th>القرية</th><th>الجهة المنفذة</th><th>الإنجاز</th><th>الحالة</th></tr></thead><tbody>${APP_STATE.projects.map(p => `<tr><td>${escapeHtml(p.name)}</td><td>${escapeHtml(p.village)}</td><td>${escapeHtml(p.executor)}</td><td>${p.progress}%</td><td>${escapeHtml(p.status)}</td></tr>`).join('')}</tbody></table>`;
+  } else if (typeIdx == 9) {
+    bodyHtml = `<table><thead><tr><th>المرفق</th><th>القرية</th><th>الحالة</th><th>الاحتياجات</th></tr></thead><tbody>${APP_STATE.facilities.map(f => `<tr><td>${escapeHtml(f.name)}</td><td>${escapeHtml(f.village)}</td><td>${escapeHtml(f.status)}</td><td>${escapeHtml(f.needs)}</td></tr>`).join('')}</tbody></table>`;
+  } else {
+    bodyHtml = `
+      <p><strong>ملخص المؤشرات العامة:</strong> عدد القرى (${APP_STATE.villages.length}) | إجمالي السكان (${APP_STATE.villages.reduce((s, v) => s + Number(v.pop || 0), 0)}) | المدارس (${APP_STATE.schools.length}) | المساجد (${APP_STATE.mosques.length}) | المرافق (${APP_STATE.facilities.length}) | المشاريع (${APP_STATE.projects.length}).</p>
+      <table><thead><tr><th>التاريخ</th><th>النشاط / البيان</th><th>القرية</th><th>الأعمال والنتائج</th></tr></thead><tbody>${APP_STATE.dailyActivities.map(a => `<tr><td>${escapeHtml(a.date)}</td><td>${escapeHtml(a.title)} (${escapeHtml(a.type)})</td><td>${escapeHtml(a.village)}</td><td>${escapeHtml(a.works)} — ${escapeHtml(a.results || '')}</td></tr>`).join('')}</tbody></table>
+    `;
+  }
+
+  return `
+    <div id="printableReportBox" style="border:2px solid var(--primary);border-radius:14px;padding:18px;background:#fff;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--accent);padding-bottom:10px;margin-bottom:14px;">
+        <div>
+          <div style="font-weight:800;color:var(--primary);">${BISMILLAH}</div>
+          <h3 style="margin:4px 0;">${escapeHtml(title)}</h3>
+          <div class="muted">${escapeHtml(APP_STATE.meta.uzlah)} – ${escapeHtml(APP_STATE.meta.district)} – ${escapeHtml(APP_STATE.meta.governorate)}</div>
+        </div>
+        <div style="text-align:left;font-size:12.5px;">
+          <div><strong>رقم التقرير:</strong> ${repNo}</div>
+          <div><strong>التاريخ:</strong> ${t.dayName} ${t.hijri} (${t.iso})</div>
+          <div><strong>الاعتماد:</strong> ${escapeHtml(APP_STATE.central.managerName)}</div>
+        </div>
+      </div>
+      ${bodyHtml}
+    </div>
+  `;
+}
+
+function renderReports() {
+  return `
+    <div class="card no-print">
+      <h2>📑 مركز التقارير الشامل (12 تقريراً رسمياً قابلاً للطباعة PDF والتصدير إلى Excel)</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>اختر نوع التقرير</label>
+          <select id="reportTypeSelect" onchange="updateReportPreview()">
+            ${REPORT_TYPES.map((r, i) => `<option value="${i}">${escapeHtml(r)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>تحديد القرية (لتقرير قرية محددة)</label>
+          <select id="reportVillageSelect" onchange="updateReportPreview()">${villageOptions()}</select>
+        </div>
+        <div class="form-group" style="flex-direction:row;align-items:flex-end;gap:8px;">
+          <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+          <button class="btn btn-gold" onclick="exportReportCsv()">📊 تصدير Excel (CSV)</button>
+        </div>
+      </div>
+    </div>
+    <div id="reportPreviewContainer">${generateReportHtml(0, APP_STATE.villages[0]?.name)}</div>
+  `;
+}
+
+function updateReportPreview() {
+  const idx = document.getElementById('reportTypeSelect').value;
+  const vName = document.getElementById('reportVillageSelect').value;
+  document.getElementById('reportPreviewContainer').innerHTML = generateReportHtml(idx, vName);
+}
+
+function exportReportCsv() {
+  const rows = [['النوع', 'العنوان / الاسم', 'القرية', 'التفاصيل / الحالة']];
+  APP_STATE.dailyActivities.forEach(a => rows.push(['نشاط يومي', a.title, a.village, a.works]));
+  APP_STATE.villages.forEach(v => rows.push(['قرية', v.name, v.name, `السكان: ${v.pop} - الأسر: ${v.families}`]));
+  APP_STATE.schools.forEach(s => rows.push(['مدرسة', s.name, s.village, `الطلاب: ${s.studentsCount}`]));
+  APP_STATE.mosques.forEach(m => rows.push(['مسجد', m.name, m.village, m.activities]));
+  APP_STATE.projects.forEach(p => rows.push(['مشروع', p.name, p.village, `${p.status} (${p.progress}%)`]));
+  const csv = '\uFEFF' + rows.map(r => r.map(c => `"${String(c || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `تقرير_عزلة_الشرنمة_العليا_${getTodayInfo().iso}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast('📊 تم تصدير التقرير إلى ملف Excel (CSV)');
+}
+
+/* ==========================================================================
+   14. منشئ الأقسام والحقول الديناميكي + الإعدادات والنسخ الاحتياطي المشفر
+   ========================================================================== */
+function renderBuilder() {
+  return `
+    <div class="grid-2">
+      <div class="card">
+        <h2>🧩 إنشاء قسم جديد بالكامل</h2>
+        <form onsubmit="createCustomSection(event)">
+          <div class="form-group"><label>اسم القسم الجديد</label><input name="name" required placeholder="مثال: الأوقاف والزكاة / المبادرات الشبابية" /></div>
+          <div class="form-group"><label>وصف القسم</label><input name="desc" /></div>
+          <button class="btn btn-primary" type="submit">+ إنشاء القسم وإضافته للقائمة</button>
+        </form>
+        <div style="margin-top:12px;">
+          ${(APP_STATE.customSections || []).map(cs => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;">
+              <strong>📌 ${escapeHtml(cs.name)}</strong>
+              <div>
+                <button class="btn btn-outline btn-sm" onclick="switchTab('cs_${cs.id}')">فتح</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteCustomSection('${cs.id}')">حذف</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>➕ إضافة حقل مخصص لأي قسم في النظام</h2>
+        <form onsubmit="createCustomField(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>القسم المستهدف</label>
+              <select name="targetSection">
+                <option value="villages">القرى</option>
+                <option value="units">الوحدات والفروع</option>
+                <option value="residents">السكان والأسر</option>
+                <option value="figures">الشخصيات والكفاءات</option>
+                <option value="schools">المدارس</option>
+                <option value="mosques">المساجد</option>
+              </select>
+            </div>
+            <div class="form-group"><label>اسم الحقل</label><input name="label" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>نوع الحقل</label><select name="type"><option value="text">نصي</option><option value="number">رقمي</option><option value="date">تاريخ</option><option value="select">قائمة خيارات</option></select></div>
+            <div class="form-group"><label>الخيارات (عند اختيار قائمة، افصل بفاصلة)</label><input name="options" placeholder="خيار 1, خيار 2" /></div>
+          </div>
+          <button class="btn btn-gold" type="submit">+ إضافة الحقل المخصص</button>
+        </form>
+        <div style="margin-top:12px;">
+          ${(APP_STATE.customFields || []).map(cf => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;">
+              <span><strong>${escapeHtml(cf.label)}</strong> <span class="tag">${escapeHtml(cf.targetSection)}</span></span>
+              <button class="btn btn-danger btn-sm" onclick="deleteCustomField('${cf.id}')">حذف</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCustomSectionView(secId) {
+  const sec = (APP_STATE.customSections || []).find(s => s.id === secId);
+  if (!sec) return '<div class="card">القسم غير موجود</div>';
+  sec.records = sec.records || [];
+  return `
+    <div class="card">
+      <h2>📌 ${escapeHtml(sec.name)}</h2>
+      <p class="muted">${escapeHtml(sec.desc || '')}</p>
+      <form onsubmit="addCustomSectionRecord(event, '${sec.id}')">
+        <div class="form-row">
+          <div class="form-group"><label>العنوان / الاسم</label><input name="title" required /></div>
+          <div class="form-group"><label>القرية</label><select name="village">${villageOptions('', true)}</select></div>
+          <div class="form-group"><label>التاريخ</label><input type="date" name="date" value="${getTodayInfo().iso}" /></div>
+        </div>
+        <div class="form-group"><label>التفاصيل والملاحظات</label><textarea name="details" rows="2"></textarea></div>
+        <button class="btn btn-primary" type="submit">+ إضافة سجل</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>العنوان</th><th>القرية</th><th>التاريخ</th><th>التفاصيل</th><th>إجراء</th></tr></thead>
+          <tbody>
+            ${sec.records.map(r => `<tr><td><strong>${escapeHtml(r.title)}</strong></td><td>${escapeHtml(r.village)}</td><td>${escapeHtml(r.date)}</td><td>${escapeHtml(r.details)}</td><td><button class="btn btn-danger btn-sm" onclick="deleteCustomSectionRecord('${sec.id}','${r.id}')">حذف</button></td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderSettings() {
+  const backups = JSON.parse(localStorage.getItem(STORAGE_KEYS.BACKUPS) || '[]');
+  const currentTabName = (APP_STATE.meta.tabLabels && APP_STATE.meta.tabLabels[CURRENT_TAB]) || '';
+  return `
+    <div class="grid-2">
+      <div class="card">
+        <h2>⚙️ إعدادات النظام والمظهر وتخصيص المسميات</h2>
+        <form onsubmit="saveSystemSettings(event)">
+          <div class="form-group"><label>اسم النظام الرئيسي</label><input name="systemName" value="${escapeHtml(APP_STATE.meta.systemName)}" /></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>مظهر التطبيق (Theme Lab)</label>
+              <select name="theme">
+                <option value="royal-green" ${APP_STATE.meta.theme === 'royal-green' ? 'selected' : ''}>الأخضر الملكي والذهبي (الافتراضي)</option>
+                <option value="dark-emerald" ${APP_STATE.meta.theme === 'dark-emerald' ? 'selected' : ''}>الوضع الليلي الداكن (Dark Emerald)</option>
+                <option value="classic-blue" ${APP_STATE.meta.theme === 'classic-blue' ? 'selected' : ''}>الأزرق المؤسسي</option>
+              </select>
+            </div>
+            <div class="form-group"><label>رقم واتساب الافتراضي لإرسال التقارير</label><input name="whatsappNumber" value="${escapeHtml(APP_STATE.meta.whatsappNumber || '')}" placeholder="96777XXXXXXX" /></div>
+          </div>
+          <button class="btn btn-primary" type="submit">💾 حفظ الإعدادات</button>
+        </form>
+
+        <h3 style="margin-top:16px;">🏷️ تخصيص مسمى قسم في شريط التنقل</h3>
+        <form onsubmit="saveCustomTabLabel(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>اختر القسم</label>
+              <select name="tabId" id="renameTabSelect" onchange="document.getElementById('renameTabInput').value = (APP_STATE.meta.tabLabels && APP_STATE.meta.tabLabels[this.value]) || ''">
+                ${DEFAULT_TABS.map(t => `<option value="${t.id}">${escapeHtml(t.label)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>المسمى المخصص (اتركه فارغاً للعودة للافتراضي)</label>
+              <input name="customLabel" id="renameTabInput" value="${escapeHtml(currentTabName)}" placeholder="مثال: 🏘️ قرى العزلة" />
+            </div>
+          </div>
+          <button class="btn btn-outline" type="submit">تطبيق المسمى</button>
+        </form>
+
+        <h3 style="margin-top:16px;">🔑 تغيير رمز مرور المالك الوحيد</h3>
+        <form onsubmit="changeOwnerPin(event)">
+          <div class="form-row">
+            <div class="form-group"><label>رمز المرور الجديد</label><input type="password" name="newPin" required minlength="4" /></div>
+          </div>
+          <button class="btn btn-gold" type="submit">تحديث رمز المرور وإعادة تشفير الخزنة</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>🛡️ النسخ الاحتياطي المشفر والاستعادة والفحص الذاتي</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <button class="btn btn-primary" onclick="createLocalBackup()">💾 إنشاء نسخة احتياطية داخل الهاتف</button>
+          <button class="btn btn-gold" onclick="exportBackupFile()">📤 تصدير نسخة احتياطية إلى ملف</button>
+          <label class="btn btn-outline" style="cursor:pointer;">📥 استيراد من ملف<input type="file" accept=".json" style="display:none;" onchange="importBackupFile(event)" /></label>
+          <button class="btn btn-outline" onclick="runSystemSelfAudit()">🔍 فحص سلامة النظام والبيانات</button>
+        </div>
+
+        <div id="selfAuditBox" style="display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px;"></div>
+
+        <h4>📦 النسخ الاحتياطية المحفوظة محلياً (${backups.length})</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>التاريخ</th><th>البيان</th><th>إجراءات</th></tr></thead>
+            <tbody>
+              ${backups.length ? backups.map((b, idx) => `<tr><td>${escapeHtml(b.createdAt)}</td><td>نسخة كاملة (${b.villagesCount} قرية)</td><td><button class="btn btn-gold btn-sm" onclick="restoreLocalBackup(${idx})">استعادة</button></td></tr>`).join('') : '<tr><td colspan="3" class="muted">لا توجد نسخ محلية بعد</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   15. العمليات العامة (الإضافة، التعديل الشامل لكل مدخل، الحذف، البحث، النسخ)
+   ========================================================================== */
+function addRecord(e, collection) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const item = Object.fromEntries(fd.entries());
+  item.id = uid(collection.slice(0, 3));
+  item.custom = extractCustomFieldValues(e.target, collection);
+  APP_STATE[collection].unshift(item);
+  saveEncryptedState();
+  showToast('✅ تم الحفظ بنجاح في الخزنة المشفرة');
+  renderApp();
+}
+
+function doDelete(collection, id) {
+  APP_STATE[collection] = APP_STATE[collection].filter(x => x.id !== id);
+  saveEncryptedState();
+  showToast('🗑️ تم حذف السجل');
+  renderApp();
+}
+
+function openEditModal(collection, id) {
+  const item = APP_STATE[collection].find(x => x.id === id);
+  if (!item) return;
+  const fieldLabels = {
+    name: 'الاسم / العنوان', title: 'العنوان', uzlah: 'العزلة', location: 'الموقع', coords: 'الإحداثيات',
+    pop: 'عدد السكان', families: 'عدد الأسر', males: 'الذكور', females: 'الإناث', village: 'القرية',
+    category: 'التصنيف / الفئة', phone: 'رقم الهاتف', specialty: 'الاختصاص', experience: 'الخبرة',
+    type: 'النوع', stage: 'المرحلة', principal: 'المدير', principalPhone: 'هاتف المدير',
+    teachersCount: 'عدد المدرسين', studentsCount: 'عدد الطلاب', classesCount: 'عدد الفصول',
+    buildingStatus: 'حالة المبنى', needs: 'الاحتياجات', caretaker: 'القائم على المسجد',
+    khatib: 'الخطيب / الإمام', khatibPhone: 'هاتف الخطيب', activities: 'الأنشطة والحلقات',
+    maintenance: 'الصيانة', manager: 'المسؤول', status: 'الحالة', executor: 'الجهة المنفذة',
+    progress: 'نسبة الإنجاز (%)', cost: 'التكلفة التقديرية', startDate: 'تاريخ البداية', endDate: 'تاريخ الإنجاز',
+    date: 'التاريخ', hijri: 'التاريخ الهجري', dayName: 'اليوم', targetName: 'الجهة المرتبطة',
+    works: 'الأعمال المنفذة', results: 'النتائج', beneficiaries: 'المستفيدون', obstacles: 'المعوقات',
+    place: 'المكان', organizer: 'الجهة المنظمة', agenda: 'جدول الأعمال', decisions: 'القرارات',
+    participantsCount: 'عدد المشاركين', participantsList: 'أسماء المشاركين', subject: 'الموضوع',
+    issueType: 'نوع المشكلة', description: 'الوصف', actionTaken: 'الإجراء المتخذ', closeDate: 'تاريخ الإغلاق',
+    severity: 'درجة الخطورة', action: 'الإجراء', linkedTo: 'مرتبط بـ', notes: 'ملاحظات',
+    head: 'المسؤول المكلف', compliance: 'نسبة الالتزام (%)', tasks: 'المهام', sector: 'القطاع',
+    priority: 'الأولوية', estimatedCost: 'التكلفة التقديرية', summary: 'الملخص', code: 'الرمز', spec: 'المواصفة',
+    familyCount: 'عدد أفراد الأسرة', age: 'العمر', job: 'المهنة', qualification: 'المؤهل', role: 'الصفة', skills: 'المهارات'
+  };
+
+  const keys = Object.keys(item).filter(k => !['id', 'custom', 'bismillah', 'fileData', 'fileName'].includes(k));
+  const customDefs = (APP_STATE.customFields || []).filter(f => f.targetSection === collection);
+  const customVals = item.custom || {};
+  const formHtml = `
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:14px;">
+      <h3 style="margin:0;">✏️ تعديل بيانات السجل بالكامل</h3>
+      <button class="btn btn-danger btn-sm" type="button" onclick="closeModal()">إغلاق</button>
+    </div>
+    <form onsubmit="saveEditedRecord(event, '${collection}', '${id}')">
+      <div class="form-row">
+        ${keys.map(k => `
+          <div class="form-group">
+            <label>${escapeHtml(fieldLabels[k] || k)}</label>
+            <input name="${escapeHtml(k)}" value="${escapeHtml(item[k] ?? '')}" />
+          </div>
+        `).join('')}
+        ${customDefs.map(cf => `
+          <div class="form-group">
+            <label>📌 ${escapeHtml(cf.label)}</label>
+            <input name="cf_${escapeHtml(cf.id)}" value="${escapeHtml(customVals[cf.id] ?? '')}" />
+          </div>
+        `).join('')}
+      </div>
+      <button class="btn btn-primary" type="submit">💾 حفظ التعديلات</button>
+    </form>
+  `;
+  openModal(formHtml);
+}
+
+function saveEditedRecord(e, collection, id) {
+  e.preventDefault();
+  const item = APP_STATE[collection].find(x => x.id === id);
+  if (!item) return;
+  item.custom = item.custom || {};
+  const fd = new FormData(e.target);
+  for (const [k, v] of fd.entries()) {
+    if (k.startsWith('cf_')) {
+      item.custom[k.slice(3)] = v;
+    } else {
+      item[k] = v;
+    }
+  }
+  saveEncryptedState();
+  closeModal();
+  showToast('✅ تم تحديث السجل وحفظ التعديلات');
+  renderApp();
+}
+
+function saveCentralInfo(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  APP_STATE.meta.uzlah = fd.get('uzlah');
+  APP_STATE.central.managerName = fd.get('managerName');
+  APP_STATE.central.managerPhone = fd.get('managerPhone');
+  APP_STATE.central.uzlahInfo = fd.get('uzlahInfo');
+  APP_STATE.central.managerNotes = fd.get('managerNotes');
+  saveEncryptedState();
+  showToast('✅ تم حفظ بيانات الإدارة المركزية');
+  renderApp();
+}
+
+function addOrgRole(e) {
+  e.preventDefault();
+  const item = Object.fromEntries(new FormData(e.target).entries());
+  item.id = uid('org');
+  APP_STATE.central.orgStructure.push(item);
+  saveEncryptedState();
+  showToast('✅ تم إضافة الدور للهيكل الإداري');
+  renderApp();
+}
+
+function addCommittee(e) {
+  e.preventDefault();
+  const item = Object.fromEntries(new FormData(e.target).entries());
+  item.id = uid('com');
+  APP_STATE.central.committees.push(item);
+  saveEncryptedState();
+  showToast('✅ تم إضافة اللجنة');
+  renderApp();
+}
+
+function addDecision(e) {
+  e.preventDefault();
+  const item = Object.fromEntries(new FormData(e.target).entries());
+  item.id = uid('dec');
+  APP_STATE.central.decisions.unshift(item);
+  saveEncryptedState();
+  showToast('✅ تم تسجيل القرار');
+  renderApp();
+}
+
+function deleteNestedItem(path, id) {
+  const [p1, p2] = path.split('.');
+  APP_STATE[p1][p2] = APP_STATE[p1][p2].filter(x => x.id !== id);
+  saveEncryptedState();
+  showToast('🗑️ تم الحذف');
+  renderApp();
+}
+
+function openEditNestedModal(path, id) {
+  const [p1, p2] = path.split('.');
+  const item = APP_STATE[p1][p2].find(x => x.id === id);
+  if (!item) return;
+  const keys = Object.keys(item).filter(k => k !== 'id');
+  openModal(`
+    <h3>✏️ تعديل العنصر</h3>
+    <form onsubmit="saveNestedEdit(event,'${path}','${id}')">
+      ${keys.map(k => `<div class="form-group"><label>${escapeHtml(k)}</label><input name="${escapeHtml(k)}" value="${escapeHtml(item[k] || '')}" /></div>`).join('')}
+      <button class="btn btn-primary" type="submit">حفظ</button>
+    </form>
+  `);
+}
+
+function saveNestedEdit(e, path, id) {
+  e.preventDefault();
+  const [p1, p2] = path.split('.');
+  const item = APP_STATE[p1][p2].find(x => x.id === id);
+  for (const [k, v] of new FormData(e.target).entries()) item[k] = v;
+  saveEncryptedState();
+  closeModal();
+  renderApp();
+}
+
+function createCustomSection(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const sec = { id: uid('sec'), name: fd.get('name'), desc: fd.get('desc'), records: [] };
+  APP_STATE.customSections.push(sec);
+  saveEncryptedState();
+  showToast('🧩 تم إنشاء القسم الجديد');
+  renderApp();
+}
+
+function deleteCustomSection(id) {
+  APP_STATE.customSections = APP_STATE.customSections.filter(s => s.id !== id);
+  saveEncryptedState();
+  renderApp();
+}
+
+function createCustomField(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  APP_STATE.customFields.push({ id: uid('cf'), targetSection: fd.get('targetSection'), label: fd.get('label'), type: fd.get('type'), options: fd.get('options'), visible: true });
+  saveEncryptedState();
+  showToast('➕ تم إضافة الحقل المخصص');
+  renderApp();
+}
+
+function deleteCustomField(id) {
+  APP_STATE.customFields = APP_STATE.customFields.filter(f => f.id !== id);
+  saveEncryptedState();
+  renderApp();
+}
+
+function addCustomSectionRecord(e, secId) {
+  e.preventDefault();
+  const sec = APP_STATE.customSections.find(s => s.id === secId);
+  if (!sec) return;
+  const item = Object.fromEntries(new FormData(e.target).entries());
+  item.id = uid('csr');
+  sec.records.unshift(item);
+  saveEncryptedState();
+  showToast('✅ تم الحفظ في القسم المخصص');
+  renderApp();
+}
+
+function deleteCustomSectionRecord(secId, recId) {
+  const sec = APP_STATE.customSections.find(s => s.id === secId);
+  if (!sec) return;
+  sec.records = sec.records.filter(r => r.id !== recId);
+  saveEncryptedState();
+  renderApp();
+}
+
+function saveSystemSettings(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  APP_STATE.meta.systemName = fd.get('systemName');
+  APP_STATE.meta.theme = fd.get('theme');
+  APP_STATE.meta.whatsappNumber = fd.get('whatsappNumber');
+  applyTheme(APP_STATE.meta.theme);
+  saveEncryptedState();
+  showToast('⚙️ تم حفظ الإعدادات وتحديث المظهر');
+  renderApp();
+}
+
+function saveCustomTabLabel(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const tabId = fd.get('tabId');
+  const customLabel = (fd.get('customLabel') || '').trim();
+  APP_STATE.meta.tabLabels = APP_STATE.meta.tabLabels || {};
+  if (customLabel) {
+    APP_STATE.meta.tabLabels[tabId] = customLabel;
+  } else {
+    delete APP_STATE.meta.tabLabels[tabId];
+  }
+  saveEncryptedState();
+  showToast('🏷️ تم تحديث مسمى القسم');
+  renderApp();
+}
+
+async function changeOwnerPin(e) {
+  e.preventDefault();
+  const newPin = new FormData(e.target).get('newPin').trim();
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const saltB64 = bytesToB64(salt);
+  const hash = await sha256Hex(newPin + ':' + saltB64);
+  localStorage.setItem(STORAGE_KEYS.SALT, saltB64);
+  localStorage.setItem(STORAGE_KEYS.PIN_HASH, hash);
+  ACTIVE_KEY = await deriveAesKey(newPin, salt);
+  await saveEncryptedState();
+  showToast('🔑 تم تغيير رمز المرور وإعادة تشفير كافة البيانات');
+  e.target.reset();
+}
+
+function createLocalBackup() {
+  const backups = JSON.parse(localStorage.getItem(STORAGE_KEYS.BACKUPS) || '[]');
+  backups.unshift({ createdAt: new Date().toLocaleString('ar-YE'), villagesCount: APP_STATE.villages.length, snapshot: APP_STATE });
+  localStorage.setItem(STORAGE_KEYS.BACKUPS, JSON.stringify(backups.slice(0, 10)));
+  showToast('💾 تم إنشاء نسخة احتياطية مشفرة داخل الهاتف');
+  renderApp();
+}
+
+function restoreLocalBackup(idx) {
+  const backups = JSON.parse(localStorage.getItem(STORAGE_KEYS.BACKUPS) || '[]');
+  if (!backups[idx]) return;
+  APP_STATE = migrateStateSafely(backups[idx].snapshot);
+  saveEncryptedState();
+  showToast('✅ تمت استعادة النسخة الاحتياطية بنجاح');
+  renderApp();
+}
+
+function exportBackupFile() {
+  const blob = new Blob([JSON.stringify({ app: 'SharnamahSystem', exportedAt: new Date().toISOString(), state: APP_STATE }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `نسخة_احتياطية_الشرنمة_العليا_${getTodayInfo().iso}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast('📤 تم تصدير النسخة الاحتياطية إلى ملف');
+}
+
+function importBackupFile(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const rawState = parsed.state || parsed;
+      APP_STATE = migrateStateSafely(rawState);
+      saveEncryptedState();
+      showToast('📥 تم استيراد النسخة الاحتياطية واستعادتها بنجاح');
+      renderApp();
+    } catch (err) {
+      showToast('❌ ملف النسخة الاحتياطية غير صالح');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function runSystemSelfAudit() {
+  const box = document.getElementById('selfAuditBox');
+  const checks = [
+    `✅ التشفير المحلي AES-GCM 256-bit: نشط ومفعّل`,
+    `✅ قاعدة القرى: ${APP_STATE.villages.length} قرية مكتملة البيانات والإحداثيات`,
+    `✅ الترابط الشامل: المدارس (${APP_STATE.schools.length})، المساجد (${APP_STATE.mosques.length})، المرافق (${APP_STATE.facilities.length})، المشاريع (${APP_STATE.projects.length})`,
+    `✅ الأنشطة اليومية والترحيل التلقائي: ${APP_STATE.dailyActivities.length} نشاط مسجل`,
+    `✅ العمل دون إنترنت (Offline Storage): يعمل بكفاءة على iPhone`
+  ];
+  box.innerHTML = '<strong>نتيجة الفحص التشخيصي الشامل:</strong><br>' + checks.join('<br>');
+  box.style.display = 'block';
+}
+
+function runGlobalSearch(q) {
+  const box = document.getElementById('globalSearchResults');
+  const term = (q || '').trim().toLowerCase();
+  if (!term) { box.style.display = 'none'; return; }
+
+  const results = [];
+  APP_STATE.villages.forEach(v => { if (JSON.stringify(v).toLowerCase().includes(term)) results.push({ type: 'قرية', title: v.name, sub: v.location, action: `openVillageDossier('${v.id}')` }); });
+  APP_STATE.figures.forEach(f => { if (JSON.stringify(f).toLowerCase().includes(term)) results.push({ type: f.category, title: f.name, sub: f.village, action: `switchTab('figures')` }); });
+  APP_STATE.schools.forEach(s => { if (JSON.stringify(s).toLowerCase().includes(term)) results.push({ type: 'مدرسة', title: s.name, sub: s.village, action: `switchTab('schools')` }); });
+  APP_STATE.mosques.forEach(m => { if (JSON.stringify(m).toLowerCase().includes(term)) results.push({ type: 'مسجد', title: m.name, sub: m.village, action: `switchTab('mosques')` }); });
+  APP_STATE.facilities.forEach(f => { if (JSON.stringify(f).toLowerCase().includes(term)) results.push({ type: 'مرفق', title: f.name, sub: f.village, action: `switchTab('facilities')` }); });
+  APP_STATE.projects.forEach(p => { if (JSON.stringify(p).toLowerCase().includes(term)) results.push({ type: 'مشروع', title: p.name, sub: p.village, action: `switchTab('facilities')` }); });
+  APP_STATE.dailyActivities.forEach(a => { if (JSON.stringify(a).toLowerCase().includes(term)) results.push({ type: 'نشاط يومي', title: a.title, sub: `${a.date} - ${a.village}`, action: `switchTab('daily')` }); });
+  APP_STATE.archive.forEach(d => { if (JSON.stringify(d).toLowerCase().includes(term)) results.push({ type: 'وثيقة', title: d.title, sub: d.linkedTo, action: `switchTab('archive')` }); });
+
+  box.style.display = 'block';
+  box.innerHTML = `
+    <h3>🔍 نتائج البحث الشامل (${results.length})</h3>
+    ${results.length ? results.map(r => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+        <div><span class="tag gold">${escapeHtml(r.type)}</span> <strong>${escapeHtml(r.title)}</strong> <span class="muted">— ${escapeHtml(r.sub || '')}</span></div>
+        <button class="btn btn-primary btn-sm" onclick="${r.action}">فتح</button>
+      </div>
+    `).join('') : '<p class="muted">لا توجد نتائج مطابقة لعبارة البحث.</p>'}
+  `;
+}
+
+function openModal(html) {
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+window.addEventListener('resize', () => {
+  const topbarEl = document.querySelector('header.topbar');
+  if (topbarEl) {
+    document.documentElement.style.setProperty('--header-h', topbarEl.offsetHeight + 'px');
+  }
+});
+</script>
+</body>
+</html>

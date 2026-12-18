@@ -1,0 +1,24 @@
+{
+  "appId": "com.mortakiz.uzlah.app",
+  "appName": "نظام مرتكز",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "automatic",
+    "allowsLinkPreview": false,
+    "scrollEnabled": true,
+    "limitsNavigationsToAppBoundDomains": true,
+    "preferredContentMode": "mobile"
+  },
+  "plugins": {
+    "CapacitorSQLite": {
+      "iosDatabaseLocation": "Library/CapacitorDatabase",
+      "iosIsEncryption": true,
+      "iosKeychainPrefix": "mortakiz_sqlite_vault",
+      "iosBiometric": {
+        "biometricAuth": true,
+        "biometricTitle": "فتح خزنة نظام مرتكز بالبصمة"
+      }
+    }
+  }
+}

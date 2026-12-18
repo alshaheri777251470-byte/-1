@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+    position: relative;
+    direction: rtl;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #f4f7f9;
+    color: #0f172a;
+    margin: 0;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dark body {
+    background-color: #0b1622;
+    color: #e2e8f0;
+  }
+
+  /* Prevent iOS Safari automatic zoom when focusing any input, textarea, or select */
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+    max-width: 100%;
+  }
+
+  /* Prevent double-tap delay & accidental zoom on buttons and interactive controls */
+  button,
+  [role="button"],
+  a,
+  select,
+  input[type="checkbox"],
+  input[type="radio"] {
+    touch-action: manipulation;
+  }
+
+  img,
+  svg,
+  canvas,
+  video {
+    max-width: 100%;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Native touch scrolling inside wide data tables without pulling page sideways */
+.table-scroll-container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fast-table-row {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 60px;
+}
+
+.protected-copy-zone {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.protected-copy-zone input,
+.protected-copy-zone textarea,
+.protected-copy-zone [data-allow-copy="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #root {
+    overflow: visible !important;
+    max-width: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  body.printing-export-sheet > #root,
+  body.printing-mortakiz-portal > #root {
+    display: none !important;
+  }
+
+  body.printing-export-sheet > #mortakiz-print-sheet,
+  body.printing-mortakiz-portal > #mortakiz-print-portal {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  /* Fallback dialog unclipping when printing directly inside modals */
+  [role="dialog"],
+  [role="dialog"] > div {
+    position: static !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  .print-only-area,
+  #mortakiz-print-sheet,
+  #mortakiz-print-portal {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+
+  .print-only-area {
+    border: 1px solid #cbd5e1 !important;
+    padding: 12px !important;
+  }
+
+  .print-only-area *,
+  #mortakiz-print-sheet *,
+  #mortakiz-print-portal * {
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .print-only-area h1,
+  .print-only-area h2,
+  .print-only-area h3,
+  .print-only-area h4,
+  #mortakiz-print-sheet h1,
+  #mortakiz-print-sheet h2,
+  #mortakiz-print-sheet h3,
+  #mortakiz-print-portal h1,
+  #mortakiz-print-portal h2,
+  #mortakiz-print-portal h3,
+  #mortakiz-print-portal h4 {
+    color: #0F2537 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  #mortakiz-print-sheet thead tr th,
+  #mortakiz-print-portal thead tr th {
+    background: #0F2537 !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    page-break-inside: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr,
+  .print-card-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

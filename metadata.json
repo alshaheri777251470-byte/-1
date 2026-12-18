@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix نظام مرتكز 2– للإدارة والمعلومات والأرشفة الشاملة",
+  "description": "نظام إداري ومعلوماتي وأرشيفي شامل لإدارة العزلة والقرى والمرافق والمشاريع والأنشطة والتقارير دون اتصال.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

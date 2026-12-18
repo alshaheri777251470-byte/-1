@@ -1,0 +1,252 @@
+import { MortakizState, UnitConfig } from '../types/mortakiz';
+import { BISMILLAH, getTodayInfo } from '../utils/dateAndId';
+
+export const CURRENT_SCHEMA_VERSION = 3;
+export const CURRENT_APP_VERSION = '2.5.0';
+
+export const DEFAULT_UNIT_CONFIGS: UnitConfig[] = [
+  { key: 'dashboard', label: 'لوحة القيادة', icon: 'LayoutDashboard', description: 'المؤشرات التنفيذية والرسوم البيانية وملخص الأداء', order: 1, visible: true },
+  { key: 'unitsCenter', label: 'مركز الوحدات', icon: 'Grid', description: 'إدارة الوحدات الإدارية وتخصيصها وإظهارها وإعادة ترتيبها', order: 2, visible: true },
+  { key: 'villages', label: 'القرى والمحليات', icon: 'MapPin', description: 'سجلات القرى الـ 14 وبطاقات القرى الموحدة', order: 3, visible: true },
+  { key: 'census', label: 'السكان والتعداد', icon: 'Users', description: 'التعداد السكاني والأسر ومقارنة الفترات والبيانات المجمعة', order: 4, visible: true },
+  { key: 'figures', label: 'الكفاءات والشخصيات', icon: 'Award', description: 'الشخصيات الاجتماعية والمهنية بنطاق العزلة أو القرية', order: 5, visible: true },
+  { key: 'schools', label: 'المدارس والتعليم', icon: 'GraduationCap', description: 'المدارس والمعلمون ومحو الأمية وخريجو التعليم العالي', order: 6, visible: true },
+  { key: 'mosques', label: 'المساجد والمراكز', icon: 'Building2', description: 'إدارة المساجد والمراكز والخطباء والصيانة والأنشطة', order: 7, visible: true },
+  { key: 'facilities', label: 'المرافق والخدمات', icon: 'HeartPulse', description: 'المرافق الصحية والمياه والطرق والكهرباء والاتصالات', order: 8, visible: true },
+  { key: 'offices', label: 'المكاتب والفروع واللجان', icon: 'Network', description: 'التسلسل الإداري والوحدات التابعة والإدارة المركزية', order: 9, visible: true },
+  { key: 'tasks', label: 'المهام الإدارية', icon: 'CheckSquare', description: 'متابعة المهام والتكليفات والتنبيهات ومؤشرات الالتزام', order: 10, visible: true },
+  { key: 'projects', label: 'المشاريع والأشغال', icon: 'Hammer', description: 'متابعة المشاريع المفتوحة والمتأخرة والمنجزة ومحاضر الاستلام', order: 11, visible: true },
+  { key: 'courses', label: 'الدورات والتدريب', icon: 'BookOpen', description: 'البرامج والدورات التدريبية والمشاركون والتقييم', order: 12, visible: true },
+  { key: 'daily', label: 'الأنشطة والسجل اليومي', icon: 'CalendarCheck', description: 'تسجيل الأنشطة اليومية والترحيل التلقائي وتقارير واتساب', order: 13, visible: true },
+  { key: 'councils', label: 'المجالس والجلسات', icon: 'Landmark', description: 'إدارة المجالس والجلسات واللقاءات العامة والتوصيات', order: 14, visible: true },
+  { key: 'visits', label: 'الزيارات والمتابعة', icon: 'Compass', description: 'توثيق الزيارات الميدانية وإجراءات المتابعة القادمة', order: 15, visible: true },
+  { key: 'meetings', label: 'الاجتماعات والمنتديات', icon: 'Handshake', description: 'جدول الأعمال والملخصات والقرارات والمهام الناتجة', order: 16, visible: true },
+  { key: 'issues', label: 'الطلبات والبلاغات', icon: 'AlertCircle', description: 'الاستبيانات والطلبات الخدمية والبلاغات وإحصاءات الإنجاز', order: 17, visible: true },
+  { key: 'socialAffairs', label: 'الشؤون الاجتماعية', icon: 'HandHeart', description: 'البرامج والخدمات الاجتماعية والاحتياجات المجتمعية', order: 18, visible: true },
+  { key: 'safety', label: 'السلامة والطوارئ', icon: 'ShieldAlert', description: 'تنبيهات السلامة الميدانية والطوارئ وإجراءات الاستجابة', order: 19, visible: true },
+  { key: 'studies', label: 'الدراسات والاحتياجات', icon: 'Ruler', description: 'حصر الاحتياجات التنموية والدراسات الفنية المعتمدة', order: 20, visible: true },
+  { key: 'archive', label: 'الأرشيف الشامل والوثائق', icon: 'Archive', description: 'الأرشيف الموحد والمستندات المرفقة واستعادة المؤرشف', order: 21, visible: true },
+  { key: 'maps', label: 'الخرائط والإحداثيات', icon: 'Map', description: 'فهرس المواقع والإحداثيات المحلي وتصدير الإحداثيات', order: 22, visible: true },
+  { key: 'reports', label: 'التقارير اليومية والمؤشرات', icon: 'FileBarChart', description: 'التقرير اليومي الشامل لجميع الأقسام والتقارير الدورية ومؤشرات الأداء والتصدير', order: 23, visible: true },
+  { key: 'opsLog', label: 'سجل العمليات', icon: 'History', description: 'توثيق زمني لجميع الإضافات والتعديلات والأرشفة والنسخ', order: 24, visible: true },
+  { key: 'builder', label: 'إدارة الأقسام والحقول', icon: 'Sliders', description: 'منشئ الأقسام والحقول الديناميكي بـ 13 نوع بيانات', order: 25, visible: true },
+  { key: 'dataCenter', label: 'النسخ الاحتياطي وسلامة البيانات', icon: 'Database', description: 'النسخ الاحتياطي، الاستعادة، الدمج، الاستيراد، الجودة والاختبارات', order: 26, visible: true },
+];
+
+export function createInitialState(): MortakizState {
+  const t = getTodayInfo();
+  const nowIso = new Date().toISOString();
+
+  return {
+    meta: {
+      schemaVersion: CURRENT_SCHEMA_VERSION,
+      systemName: 'نظام مرتكز – للإدارة والمعلومات والأرشفة الشاملة',
+      uzlah: 'عزلة الشرنمة العليا',
+      district: 'مديرية النادرة',
+      governorate: 'محافظة إب',
+      country: 'الجمهورية اليمنية',
+      ownerTitle: 'مسؤول عزلة الشرنمة العليا',
+      theme: 'mortakiz-navy',
+      whatsappNumber: '',
+      tabLabels: {},
+      autoBackupEnabled: true,
+      lastAutoBackupAt: '',
+      autoLockMinutes: 5,
+      requireOwnerApprovalForExport: true,
+      blockUnauthorizedCopy: true,
+    },
+    central: {
+      uzlahInfo: 'عزلة الشرنمة العليا إحدى عزل مديرية النادرة بمحافظة إب، تضم القرى والمحليات المسجلة ذات الترابط الاجتماعي والتنموي.',
+      managerName: 'مسؤول عزلة الشرنمة العليا',
+      managerPhone: '',
+      managerNotes: 'الإشراف العام ومتابعة القرى والمدارس والمساجد والمرافق والمشاريع والتقارير اليومية.',
+      orgStructure: [
+        { id: 'org1', role: 'مسؤول العزلة', holder: 'المسؤول الإداري الأول', unit: 'قيادة العزلة', tasks: 'الإشراف العام، اعتماد الخطط، متابعة القرى والتقارير', status: 'نشط' },
+        { id: 'org2', role: 'المتابعة والتقارير الميدانية', holder: 'وحدة الرصد والتوثيق', unit: 'مكتب المعلومات والأرشفة', tasks: 'جمع التقارير اليومية وتحديث سجلات القرى', status: 'نشط' },
+        { id: 'org3', role: 'التعليم والأنشطة التربوية', holder: 'منسق المدارس', unit: 'اللجنة التعليمية', tasks: 'متابعة المدارس والمعلمين والإذاعات والفعاليات', status: 'نشط' },
+        { id: 'org4', role: 'المساجد والإرشاد', holder: 'منسق المساجد', unit: 'اللجنة الثقافية والدينية', tasks: 'متابعة المساجد والحلقات والخطب والوقفات', status: 'نشط' },
+        { id: 'org5', role: 'الخدمات والمشاريع المجتمعية', holder: 'منسق المبادرات', unit: 'لجنة التنمية والخدمات', tasks: 'متابعة المياه والطرق والكهرباء والصحة والبلاغات', status: 'نشط' },
+      ],
+      committees: [
+        { id: 'com1', name: 'لجنة التنمية والمبادرات المجتمعية', head: 'أعيان ومشايخ العزلة', scope: 'تنسيق مشاريع الطرق والمياه والخدمات', status: 'فعالة' },
+        { id: 'com2', name: 'لجنة التعليم والمتابعة المدرسية', head: 'مدراء المدارس', scope: 'رفع مستوى التعليم والانضباط', status: 'فعالة' },
+        { id: 'com3', name: 'لجنة الإصلاح والتواصل الاجتماعي', head: 'العدول والعقال', scope: 'حل النزاعات وتعزيز الترابط المجتمعي', status: 'فعالة' },
+      ],
+      decisions: [
+        { id: 'dec1', date: t.iso, title: 'اعتماد نظام مرتكز للأرشفة والتقارير الموحدة', body: 'توحيد سجلات القرى والمرافق والمشاريع والأنشطة اليومية وربطها في بطاقات قرى متكاملة.', status: 'منفذ' },
+      ],
+    },
+    units: [
+      { id: 'u1', name: 'وحدة المتابعة والتقارير اليومية', type: 'وحدة مركزية', parentId: '', villageId: '', village: 'العزلة عموماً', head: 'مسؤول المتابعة', staffCount: 4, compliance: 96, responsibilities: 'متابعة التقارير اليومية وتحليل مؤشرات الإنجاز', achievements: 'انتظام الأرشفة اليومية', needs: 'أجهزة لوحية ميدانية', tasks: 'متابعة رفع التقارير اليومية وتحليل المؤشرات', reportsSummary: 'تقارير أسبوعية وشهرية منتظمة', status: 'نشط', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'u2', name: 'وحدة الإشراف التربوي والمدرسي', type: 'وحدة قطاعية', parentId: 'u1', villageId: '', village: 'العزلة عموماً', head: 'منسق التعليم', staffCount: 3, compliance: 92, responsibilities: 'متابعة المدارس والمعلمين وبرامج محو الأمية', achievements: 'تغطية 100% للمدارس', needs: 'دعم معامل الحاسوب', tasks: 'الإشراف على مدارس العزلة والفعاليات الطلابية', reportsSummary: 'تقرير فصلي للتعليم', status: 'نشط', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'u3', name: 'فرع المتابعة الميدانية - القطاع الشمالي', type: 'فرع ميداني', parentId: 'u1', villageId: 'v1', village: 'أكرائي', head: 'مندوب القطاع', staffCount: 2, compliance: 89, responsibilities: 'تغطية قرى أكرائي والجراب والحبلة وحبيل الشاهري', achievements: 'رصد ميداني مستمر', needs: 'وسيلة نقل ميدانية', tasks: 'تغطية قرى القطاع الشمالي', reportsSummary: 'تقرير أسبوعي', status: 'نشط', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    villages: [
+      { id: 'v1', code: 'V-01', name: 'أكرائي', uzlah: 'عزلة الشرنمة العليا', district: 'مديرية النادرة', governorate: 'محافظة إب', location: 'شمال غرب عزلة الشرنمة العليا', coords: '14.072, 44.465', pop: 920, families: 130, males: 470, females: 450, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'v2', code: 'V-02', name: 'الجراب', uzlah: 'عزلة الشرنمة العليا', district: 'مديرية النادرة', governorate: 'محافظة إب', location: 'القطاع الشمالي - الشرنمة العليا', coords: '14.075, 44.468', pop: 780, families: 112, males: 395, females: 385, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'v3', code: 'V-03', name: 'الحبلة', uzlah: 'عزلة الشرنمة العليا', district: 'مديرية النادرة', governorate: 'محافظة إب', location: 'وسط عزلة الشرنمة العليا', coords: '14.078, 44.471', pop: 840, families: 120, males: 425, females: 415, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'v4', code: 'V-04', name: 'حبيل الشاهري', uzlah: 'عزلة الشرنمة العليا', district: 'مديرية النادرة', governorate: 'محافظة إب', location: 'المرتفعات الوسطى - الشرنمة العليا', coords: '14.080, 44.474', pop: 690, families: 98, males: 350, females: 340, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'v5', code: 'V-05', name: 'الشق', uzlah: 'عزلة الشرنمة العليا', district: 'مديرية النادرة', governorate: 'محافظة إب', location: 'القطاع الشرقي - الشرنمة العليا', coords: '14.082, 44.477', pop: 1050, families: 148, males: 530, females: 520, notes: 'قرية الشق — قابلة للتعديل والتحديث.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'v6', code: 'V-06', name: 'الضيعة', uzlah: 'عزلة الشرنمة العليا', district: 'مديرية النادرة', governorate: 'محافظة إب', location: 'وسط العزلة - الشرنمة العليا', coords: '14.084, 44.479', pop: 760, families: 108, males: 385, females: 375, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'v7', code: 'V-07', name: 'المحل', uzlah: 'عزلة الشرنمة العليا', district: 'مديرية النادرة', governorate: 'محافظة إب', location: 'القطاع الأوسط - الشرنمة العليا', coords: '14.086, 44.482', pop: 640, families: 92, males: 325, females: 315, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'v8', code: 'V-08', name: 'بيت بشير', uzlah: 'عزلة الشرنمة العليا', district: 'مديرية النادرة', governorate: 'محافظة إب', location: 'القطاع الجنوبي - الشرنمة العليا', coords: '14.088, 44.485', pop: 890, families: 125, males: 450, females: 440, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'v9', code: 'V-09', name: 'دار سبرة', uzlah: 'عزلة الشرنمة العليا', district: 'مديرية النادرة', governorate: 'محافظة إب', location: 'جنوب غرب الشرنمة العليا', coords: '14.090, 44.487', pop: 710, families: 102, males: 360, females: 350, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'v10', code: 'V-10', name: 'ليئان', uzlah: 'عزلة الشرنمة العليا', district: 'مديرية النادرة', governorate: 'محافظة إب', location: 'القطاع الغربي - الشرنمة العليا', coords: '14.092, 44.490', pop: 980, families: 140, males: 495, females: 485, notes: 'قرية ليئان — قابلة للتعديل والتحديث.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'v11', code: 'V-11', name: 'نشمان', uzlah: 'عزلة الشرنمة العليا', district: 'مديرية النادرة', governorate: 'محافظة إب', location: 'جنوب شرق الشرنمة العليا', coords: '14.094, 44.492', pop: 820, families: 116, males: 415, females: 405, notes: 'قرية ضمن عزلة الشرنمة العليا — مديرية النادرة.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'v12', code: 'V-12', name: 'سني وبيت الأبروع', uzlah: 'عزلة الشرنمة العليا', district: 'مديرية النادرة', governorate: 'محافظة إب', location: 'القطاع الجنوبي الشرقي - الشرنمة العليا', coords: '14.096, 44.495', pop: 910, families: 132, males: 460, females: 450, notes: 'تجمع سني وبيت الأبروع ضمن عزلة الشرنمة العليا.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'v13', code: 'V-13', name: 'صابح', uzlah: 'عزلة الشرنمة العليا', district: 'مديرية النادرة', governorate: 'محافظة إب', location: 'القطاع الشمالي الشرقي - الشرنمة العليا', coords: '14.098, 44.497', pop: 750, families: 106, males: 380, females: 370, notes: 'قرية صابح ضمن عزلة الشرنمة العليا.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'v14', code: 'V-14', name: 'بيت الميسري', uzlah: 'عزلة الشرنمة العليا', district: 'مديرية النادرة', governorate: 'محافظة إب', location: 'القطاع الغربي الجنوبي - الشرنمة العليا', coords: '14.100, 44.499', pop: 830, families: 118, males: 420, females: 410, notes: 'قرية بيت الميسري ضمن عزلة الشرنمة العليا.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    censusRecords: [
+      { id: 'cen1', villageId: 'v1', village: 'أكرائي', censusDate: '2025-12-01', periodLabel: 'تعداد 2025', totalPop: 895, males: 458, females: 437, families: 126, children: 310, ageGroupsSummary: 'أطفال 35% · شباب 44% · كبار 21%', enrolledEducation: 410, unenrolledEducation: 45, dataSource: 'مسح عقال القرية', methodology: 'حصر إحصائي مجمع للأسر', notes: 'بيانات مرجعية للمقارنة السنوية', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'cen2', villageId: 'v1', village: 'أكرائي', censusDate: t.iso, periodLabel: 'تعداد 2026', totalPop: 920, males: 470, females: 450, families: 130, children: 322, ageGroupsSummary: 'أطفال 35% · شباب 45% · كبار 20%', enrolledEducation: 445, unenrolledEducation: 32, dataSource: 'تحديث لجان القرية', methodology: 'تحديث إحصائي مجمع', notes: 'تحسن في الالتحاق بالتعليم', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    residents: [
+      { id: 'res1', villageId: 'v1', name: 'سجل إحصائي مجمّع - مربع أكرائي', village: 'أكرائي', familyCount: 7, age: 45, job: 'زراعة وتجارة', phone: '', qualification: 'ثانوية', role: 'سجل أسرة', skills: 'إدارة مجتمعية', notes: 'سجل قابل للتعديل والإضافة', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    figures: [
+      { id: 'fig1', category: 'مشايخ وعقال', name: 'عاقل قرية أكرائي', scope: 'village', villageId: 'v1', village: 'أكرائي', phone: '', contactConsent: false, specialty: 'شؤون اجتماعية وإصلاح', qualification: 'خبرة مجتمعية', experience: 'خبرة مجتمعية طويلة', contributions: 'حل النزاعات وتنسيق المبادرات', notes: 'متابعة قضايا القرية والتنسيق مع إدارة العزلة', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'fig2', category: 'عدول', name: 'عدل شرعي - الشرنمة العليا', scope: 'uzlah', villageId: '', village: 'العزلة كاملة', phone: '', contactConsent: false, specialty: 'تحرير الوثائق والعقود والمصالحات', qualification: 'إجازة شرعية وقانونية', experience: 'معتمد محلياً', contributions: 'توثيق المصالحات والمعاملات', notes: 'توثيق المعاملات الشرعية على مستوى العزلة', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'fig3', category: 'خطباء وأئمة', name: 'خطيب جامع الشق الكبير', scope: 'village', villageId: 'v5', village: 'الشق', phone: '', contactConsent: false, specialty: 'خطابة وإرشاد وتدريس حلقات', qualification: 'دراسات إسلامية', experience: '15 سنة', contributions: 'حلقات تعليمية وإرشاد مجتمعي', notes: 'إقامة الخطب والدروس الأسبوعية', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'fig4', category: 'مدراء ومعلمون', name: 'مدير مجمع الشرنمة التربوي', scope: 'village', villageId: 'v1', village: 'أكرائي', phone: '', contactConsent: false, specialty: 'إدارة مدرسية وتربوية', qualification: 'بكالوريوس تربية', experience: '18 سنة', contributions: 'تطوير الأنشطة المدرسية', notes: 'الإشراف التعليمي', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    schools: [
+      { id: 'sch1', name: 'مدرسة الفجر الأساسية الثانوية', sectorType: 'حكومية', villageId: 'v1', village: 'أكرائي', location: 'مركز أكرائي', type: 'مختلطة', stage: 'ابتدائية - إعدادية - ثانوية', principal: 'مدير المدرسة', principalPhone: '', teachersCount: 18, studentsCount: 460, classesCount: 12, coords: '14.0725, 44.4655', buildingStatus: 'جيد - يحتاج صيانة معامل', equipment: 'مقاعد أساسية وسبورات', educationalProjects: 'تجهيز معمل الحاسوب', needs: 'كتب مدرسية وتجهيز معمل حاسوب', notes: 'تفعيل الإذاعة المدرسية الصباحية بانتظام', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'sch2', name: 'مدرسة النور الأساسية', sectorType: 'حكومية', villageId: 'v5', village: 'الشق', location: 'وسط الشق', type: 'مختلطة', stage: 'ابتدائية - إعدادية', principal: 'مدير المدرسة', principalPhone: '', teachersCount: 14, studentsCount: 340, classesCount: 9, coords: '14.0825, 44.4775', buildingStatus: 'متوسط', equipment: 'نقص في المقاعد', educationalProjects: 'ترميم فصول', needs: 'ترميم فصول إضافية ومقاعد دراسية', notes: '', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'sch3', name: 'مدرسة الوحدة الأساسية', sectorType: 'حكومية', villageId: 'v10', village: 'ليئان', location: 'ليئان', type: 'مختلطة', stage: 'ابتدائية - إعدادية', principal: 'مدير المدرسة', principalPhone: '', teachersCount: 12, studentsCount: 290, classesCount: 8, coords: '14.0925, 44.4905', buildingStatus: 'جيد', equipment: 'وسائل إيضاح أولية', educationalProjects: 'طاقة شمسية', needs: 'وسائل تعليمية ومنظومة طاقة شمسية', notes: '', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    teachers: [
+      { id: 'tch1', name: 'أ. عبد الله محمد الشرنمي', schoolId: 'sch1', schoolName: 'مدرسة الفجر الأساسية الثانوية', villageId: 'v1', specialty: 'رياضيات وفيزياء', qualification: 'بكالوريوس تربية', experienceYears: 12, jobStatus: 'أساسي', phone: '', notes: 'مشرف النشاط العلمي', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'tch2', name: 'أ. سالم علي النادري', schoolId: 'sch2', schoolName: 'مدرسة النور الأساسية', villageId: 'v5', specialty: 'لغة عربية', qualification: 'بكالوريوس آداب وتربية', experienceYears: 9, jobStatus: 'أساسي', phone: '', notes: 'مسؤول الإذاعة المدرسية', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    educationPrograms: [
+      { id: 'edu1', subType: 'مركز محو أمية', title: 'مركز محو الأمية المسائي - أكرائي', villageId: 'v1', village: 'أكرائي', schoolId: 'sch1', organizer: 'اللجنة التعليمية', beneficiariesCount: 35, date: t.iso, status: 'نشط', notes: 'برنامج مستمر لتعليم القراءة والكتابة', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'edu2', subType: 'خريج تعليم عالي', title: 'حصر خريجي الجامعات والمعاهد - الدفعة السنوية', villageId: 'v5', village: 'الشق', schoolId: '', organizer: 'وحدة المعلومات', beneficiariesCount: 24, date: t.iso, status: 'مكتمل', notes: 'تخصصات تربوية وصحية وهندسية', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    mosques: [
+      { id: 'mos1', name: 'جامع أكرائي الكبير', villageId: 'v1', village: 'أكرائي', location: 'وسط القرية', structuralStatus: 'جيد', capacity: 450, caretaker: 'القائم على الجامع', khatib: 'خطيب الجامع', khatibPhone: '', coords: '14.0722, 44.4652', services: 'مياه، طاقة شمسية، مكتبة', activities: 'حلقات تحفيظ القرآن الكريم، خطب الجمعة، دروس علمية', maintenance: 'بحاجة لصيانة منظومة الصوت والطاقة الشمسية', needs: 'فرش وصيانة دورة المياه', notes: '', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'mos2', name: 'جامع الشق الكبير', villageId: 'v5', village: 'الشق', location: 'الحي الشرقي', structuralStatus: 'ممتاز', capacity: 520, caretaker: 'القائم على الجامع', khatib: 'خطيب الجامع', khatibPhone: '', coords: '14.0822, 44.4772', services: 'مصلى نساء، مياه', activities: 'حلقات تعليمية ووقفات توعوية', maintenance: 'حالة المبنى جيدة', needs: 'توسعة مصلى النساء', notes: '', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'mos3', name: 'جامع سني وبيت الأبروع', villageId: 'v12', village: 'سني وبيت الأبروع', location: 'المركز', structuralStatus: 'متوسط', capacity: 320, caretaker: 'القائم على الجامع', khatib: 'خطيب الجامع', khatibPhone: '', coords: '14.0962, 44.4952', services: 'حلقات ومرافق وضوء', activities: 'حلقات ولقاءات مجتمعية', maintenance: 'يحتاج طلاء وصيانة سطح', needs: 'خزان مياه إضافي', notes: '', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    facilities: [
+      { id: 'fac1', name: 'الوحدة الصحية المركزية - الشرنمة العليا', category: 'وحدة صحية', villageId: 'v1', village: 'أكرائي', manager: 'مسؤول الوحدة الصحية', status: 'يعمل جزئياً', benefitScope: 'العزلة كاملة', coords: '14.0728, 44.4658', needs: 'أدوية طوارئ ومستلزمات رعاية الأمومة', maintenanceWorks: 'صيانة غرفة الطوارئ', notes: 'تخدم قرى العزلة المجاورة', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'fac2', name: 'مشروع مياه الشرب الأهلي', category: 'مصدر مياه', villageId: 'v5', village: 'الشق', manager: 'لجنة المياه', status: 'يعمل', benefitScope: 'الشق والقرى المجاورة', coords: '14.0828, 44.4778', needs: 'صيانة المضخة الغاطسة وتوسعة الشبكة', maintenanceWorks: 'فحص دوري للمضخة', notes: '', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'fac3', name: 'الطريق الرئيسي الرابط لقرى العزلة', category: 'طرق', villageId: 'v3', village: 'الحبلة', manager: 'لجنة الطرق', status: 'يحتاج صيانة', benefitScope: 'كافة قرى العزلة', coords: '14.0785, 44.4715', needs: 'رصف المقاطع الوعرة وتصريف مياه الأمطار', maintenanceWorks: 'إزالة الأحجار بعد السيول', notes: '', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    tasks: [
+      { id: 'tsk1', title: 'استكمال حصر احتياجات المدارس للفصل الثاني', description: 'التواصل مع مدراء المدارس الثلاث وتوثيق النقص في الكتب والمقاعد', unitId: 'u2', unitName: 'وحدة الإشراف التربوي والمدرسي', villageId: 'v1', village: 'أكرائي', projectId: '', assignedDate: t.iso, dueDate: t.iso, priority: 'عالية', status: 'قيد التنفيذ', progress: 70, result: 'تم استلام بيانات مدرستين', notes: 'متابعة مدرسة الوحدة', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'tsk2', title: 'متابعة إصلاح مقطع طريق الحبلة المتضرر', description: 'رفع تقرير فني حول كمية الإسمنت المطلوبة للمقطع المتضرر', unitId: 'u1', unitName: 'وحدة المتابعة والتقارير اليومية', villageId: 'v3', village: 'الحبلة', projectId: 'prj1', assignedDate: '2026-12-01', dueDate: '2026-12-10', priority: 'عاجلة', status: 'متأخرة', progress: 45, result: 'تمت المعاينة الميدانية', notes: 'تحتاج تسريع التوريد', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    projects: [
+      { id: 'prj1', name: 'رصف وتأهيل عقبة وطريق الشرنمة العليا', villageId: 'v3', village: 'الحبلة', location: 'العقبة الرئيسية', type: 'طرق', startDate: '2026-09-01', endDate: '2027-02-01', cost: 'مبادرة مجتمعية + دعم', fundingSource: 'مساهمات الأهالي وصندوق المبادرات', executor: 'لجنة المبادرات المجتمعية', beneficiary: 'أهالي قرى العزلة', supervisor: 'مسؤول العزلة', description: 'تأهيل ورصف المقاطع الجبلية الحرجة لتحسين النقل', progress: 65, status: 'قيد التنفيذ', phases: 'المرحلة 1: تسوية · المرحلة 2: رصف حجري', obstacles: 'ارتفاع تكلفة المواد', needs: 'دعم إضافي بالإسمنت والمعدات', handoverNotes: '', notes: 'نسبة إنجاز متقدمة', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'prj2', name: 'تأهيل خزان وشبكة مياه ليئان وصابح', villageId: 'v10', village: 'ليئان', location: 'ليئان - صابح', type: 'مياه', startDate: '2026-10-15', endDate: '2027-01-20', cost: 'تقديري', fundingSource: 'تعاون مجتمعي', executor: 'لجنة المياه', beneficiary: 'أهالي ليئان وصابح', supervisor: 'منسق المشاريع', description: 'تأهيل الخزان التجميعي ومد خطوط التوزيع الفرعية', progress: 40, status: 'قيد التنفيذ', phases: 'المرحلة 1: ترميم الخزان', obstacles: 'نقص الأنابيب الفرعية', needs: 'توفير 400 متر أنابيب', handoverNotes: '', notes: '', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    studies: [
+      { id: 'std1', title: 'دراسة احتياجات المياه والصرف الصحي لقرى العزلة', villageId: '', village: 'العزلة عموماً', sector: 'مياه وخدمات', priority: 'عاجلة', estimatedCost: '15,000,000 ريال', status: 'معتمدة للرفع', summary: 'حصر الخزانات المتضررة والشبكات المطلوبة في 8 قرى.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'std2', title: 'احتياج تأثيث وترميم الفصول الدراسية', villageId: 'v5', village: 'الشق', sector: 'تعليم', priority: 'عالية', estimatedCost: '4,500,000 ريال', status: 'قيد الدراسة', summary: 'توفير 120 مقعداً مزدوجاً وترميم 4 فصول.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    dailyActivities: [
+      {
+        id: 'act1',
+        bismillah: BISMILLAH,
+        date: t.iso,
+        time: '08:30',
+        hijri: t.hijri,
+        dayName: t.dayName,
+        title: 'زيارة ميدانية وتفقد سير العملية التعليمية والإذاعات المدرسية',
+        type: 'زيارة ميدانية',
+        villageId: 'v1',
+        village: 'أكرائي',
+        location: 'مدرسة الفجر الأساسية الثانوية',
+        organizer: 'اللجنة التعليمية',
+        targetType: 'مدرسة',
+        targetId: 'sch1',
+        targetName: 'مدرسة الفجر الأساسية الثانوية',
+        works: 'حضور الطابور الصباحي والإذاعة المدرسية والالتقاء بإدارة المدرسة والمعلمين.',
+        results: 'انتظام الدراسة بنسبة 95% وتفعيل الأنشطة الطلابية.',
+        beneficiaries: 460,
+        obstacles: 'نقص بعض الكتب المدرسية',
+        notes: 'تم الترحيل التلقائي لملف المدرسة والقرية والأرشيف.',
+        axis: 'المحور التربوي والتعليمي',
+        status: 'مكتمل',
+        archived: false,
+        createdAt: nowIso,
+        updatedAt: nowIso,
+      },
+      {
+        id: 'act2',
+        bismillah: BISMILLAH,
+        date: t.iso,
+        time: '16:15',
+        hijri: t.hijri,
+        dayName: t.dayName,
+        title: 'حلقة توعوية ولقاء مجتمعي عقب صلاة العصر',
+        type: 'حلقة / ندوة',
+        villageId: 'v5',
+        village: 'الشق',
+        location: 'جامع الشق الكبير',
+        organizer: 'اللجنة الثقافية',
+        targetType: 'مسجد',
+        targetId: 'mos2',
+        targetName: 'جامع الشق الكبير',
+        works: 'إقامة حلقة توعوية ومناقشة مبادرة صيانة طريق القرية.',
+        results: 'تفاعل كبير من الأهالي وتشكيل لجنة متابعة.',
+        beneficiaries: 85,
+        obstacles: 'لا يوجد',
+        notes: 'رحّل تلقائياً إلى سجل المسجد والقرية.',
+        axis: 'المحور الثقافي والمجتمعي',
+        status: 'منفذ',
+        archived: false,
+        createdAt: nowIso,
+        updatedAt: nowIso,
+      },
+    ],
+    councils: [
+      { id: 'ccl1', sessionType: 'مجلس أعيان وعقال العزلة', date: t.iso, location: 'ديوان مركز العزلة - أكرائي', villageId: 'v1', village: 'أكرائي', organizer: 'إدارة العزلة', topic: 'تنسيق أولويات الخدمات ومشاريع المياه والطرق', attendanceCount: 22, results: 'اعتماد خطة الرصف المرحلية وتوزيع اللجان', recommendations: 'عقد جلسة متابعة شهرية في كل قطاع', resultingTasks: 'متابعة حصر احتياجات القرى الـ 14', notes: 'حضور ممثل عن كل قرية', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    fieldVisits: [
+      { id: 'vis1', date: t.iso, place: 'مركز الوحدة الصحية - أكرائي', villageId: 'v1', village: 'أكرائي', targetEntity: 'الوحدة الصحية المركزية - الشرنمة العليا', purpose: 'تقييم توفر الأدوية الأساسية ومناوبات الكادر الصحي', notes: 'العمل منتظم في الفترة الصباحية مع نقص أدوية الطوارئ', needs: 'توفير أدوية طوارئ ومستلزمات رعاية الأمومة', recommendations: 'الرفع العاجل لمكتب الصحة بالمديرية', requiredActions: 'متابعة خطاب الاحتياج خلال أسبوع', followUpStatus: 'قيد المتابعة', nextFollowUpDate: t.iso, archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    meetings: [
+      { id: 'mtg1', title: 'الاجتماع الدوري لمسؤول العزلة مع عقال ومشايخ القرى', date: t.iso, place: 'مركز العزلة - أكرائي', villageId: 'v1', organizer: 'إدارة العزلة', agenda: 'مراجعة التقارير اليومية، متابعة المشاريع، حصر الاحتياجات', discussionSummary: 'مناقشة تقارير القرى وتحديث التعداد السكاني ومتطلبات الطرق', decisions: 'تفعيل الرفع اليومي للأنشطة والبلاغات من كل قرية', recommendations: 'عقد لقاء نصف شهري لمتابعة التنفيذ', resultingTasks: 'رفع التقرير الأسبوعي يوم الخميس', results: 'اتفاق كامل على آلية العمل الموحدة', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    courses: [
+      { id: 'crs1', title: 'دورة مهارات التوثيق الإداري وخدمة المجتمع', field: 'إدارة وتوثيق', organizer: 'إدارة العزلة واللجنة الثقافية', place: 'جامع أكرائي الكبير', date: t.iso, endDate: t.iso, participantsCount: 28, participantsList: 'مندوبو القرى والناشطون الشبابيون', description: 'تدريب عملي على إعداد التقارير الميدانية وأرشفة البيانات', results: 'تأهيل 28 كادراً في إعداد التقارير والمتابعة الميدانية', evaluation: 'ممتاز (94%)', reportNotes: 'أنجزت بنجاح', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    reportsAndIssues: [
+      { id: 'iss1', recordNo: 'BLG-101', bismillah: BISMILLAH, date: t.iso, hijri: t.hijri, dayName: t.dayName, subject: 'تضرر مقطع في طريق الحبلة - الشق بسبب السيول', villageId: 'v3', village: 'الحبلة', issueType: 'طرق وخدمات', priority: 'عالية', description: 'انجراف جزئي يعيق مرور السيارات.', actionTaken: 'توجيه لجنة المبادرات بالمعاينة وبدء المعالجة الأولية.', supervisor: 'مسؤول العزلة', status: 'قيد المعالجة', closeDate: '', notes: 'متابعة مستمرة', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    socialAffairs: [
+      { id: 'soc1', programName: 'مبادرة التكافل المجتمعي الشتوية', category: 'دعم مجتمعي', villageId: '', village: 'العزلة عموماً', targetGroup: 'الأسر الأشد احتياجاً (بيانات مجمعة دون نشر أسماء شخصية)', beneficiariesCount: 64, date: t.iso, status: 'قيد التنفيذ', supportDetails: 'توزيع سلال غذائية وبطانيات بالتنسيق مع عقال القرى', notes: 'تُحفظ خصوصية المستفيدين بتقليل البيانات الشخصية', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    safetyIncidents: [
+      { id: 'saf1', date: t.iso, villageId: 'v3', village: 'الحبلة', category: 'سلامة طرق وسيول', severity: 'متوسطة', description: 'تحذير من الانزلاقات الصخرية في المنعطف الجبلي أثناء الأمطار.', action: 'وضع علامات تحذيرية وتنبيه السائقين والأهالي.', status: 'تحت المتابعة', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    catalogItems: [
+      { id: 'cat1', code: 'GOV-01', category: 'حوكمة القرى', title: 'بطاقة القرية الموحدة', spec: 'تشمل السكان، الأسر، المشايخ، العدول، المدارس، المساجد، المرافق، المشاريع، والوثائق.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'cat2', code: 'REP-02', category: 'التقارير اليومية', title: 'بروتوكول الترحيل التلقائي', spec: 'أي نشاط يومي يُسجل يُرحَّل تلقائياً حسب اختصاصه إلى القرية والمدرسة أو المسجد أو المشروع والأرشيف.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+      { id: 'cat3', code: 'SEC-03', category: 'سلامة البيانات', title: 'حماية التخزين والتحقق من النسخ', spec: 'التحقق من نجاح الكتابة، منع الكتابة فوق البيانات التالفة، وإنشاء نسخة أمان قبل أي استعادة.', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    archive: [
+      { id: 'arc1', title: 'كشف بيانات قرى عزلة الشرنمة العليا', category: 'القرى', linkedTo: 'عزلة الشرنمة العليا', villageId: '', unitId: 'u1', date: t.iso, description: 'البيانات الأساسية والجغرافية والسكانية المعتمدة.', keywords: 'قرى الشرنمة السكان الإحداثيات', confidentiality: 'إداري داخلي', fileName: 'villages_registry.pdf', fileType: 'application/pdf', fileSize: 0, fileData: '', archived: false, createdAt: nowIso, updatedAt: nowIso },
+    ],
+    operationsLog: [
+      { id: 'op1', timestamp: nowIso, action: 'إضافة', moduleKey: 'villages', moduleLabel: 'القرى والمحليات', recordId: 'v1..v14', recordTitle: 'تهيئة سجل قرى العزلة الـ 14', result: 'نجاح', details: 'تحميل القاعدة الأولية المترابطة لنظام مرتكز' },
+    ],
+    unitConfigs: DEFAULT_UNIT_CONFIGS,
+    customSections: [],
+    customFields: [
+      { id: 'cf1', targetSection: 'villages', label: 'أقرب مركز صحي أو سوق', type: 'text', required: false, defaultValue: '', options: '', linkedModule: '', visible: true },
+    ],
+    trashBin: [],
+    structuredReports: [],
+    reportMemory: {
+      mosqueMemory: {},
+      schoolMemory: {},
+      moduleLeaderMemory: {},
+      canonicalNames: [],
+      nameAliases: {},
+      approvedSuggestedSections: [],
+    },
+  };
+}
