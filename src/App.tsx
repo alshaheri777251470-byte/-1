@@ -68,7 +68,7 @@ import {
   subscribePwaUpdateStatus,
 } from './utils/pwaUpdateManager';
 import { clearAllUnsavedFlags, useUnsavedEditsStatus } from './utils/unsavedChangesTracker';
-import { isNativeIos } from './native/mortakizNativeBridge';
+import { isNativeIos, triggerIosHaptic } from './native/mortakizNativeBridge';
 
 // Lazy-loaded view modules for rapid initial boot on iPhone & low-end mobile devices
 const DashboardView = lazy(() => import('./views/DashboardView').then((m) => ({ default: m.DashboardView })));
@@ -909,6 +909,7 @@ const AppInner: React.FC<{ store: StoreType }> = ({ store }) => {
 
   const commitNavigateNow = (key: string, archiveSub?: 'global' | 'docs' | 'trash') => {
     clearAllUnsavedFlags();
+    triggerIosHaptic('light');
     if (key === 'archive') {
       setArchiveInitialSubTab(archiveSub || 'global');
     }
@@ -1408,7 +1409,9 @@ const AppInner: React.FC<{ store: StoreType }> = ({ store }) => {
           <div className="border-t border-white/10 p-3 text-[11px] text-slate-300">
             <p className="font-semibold">{state.meta.district} · {state.meta.governorate}</p>
             <p className="mt-0.5 text-slate-400">
-              🔒 IndexedDB + خزنة مشفرة ({state.meta.autoLockMinutes ?? 5} د)
+              {isNativeIos()
+                ? `🔒 SQLite + Apple Keychain (${state.meta.autoLockMinutes ?? 5} د)`
+                : `🔒 IndexedDB + خزنة مشفرة (${state.meta.autoLockMinutes ?? 5} د)`}
             </p>
           </div>
         </aside>

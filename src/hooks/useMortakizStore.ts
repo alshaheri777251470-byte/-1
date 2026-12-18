@@ -57,9 +57,10 @@ import {
   verifyBiometricAndUnwrapVaultKey,
 } from '../utils/biometricAuth';
 import { CURRENT_APP_VERSION } from '../utils/pwaUpdateManager';
-import { isNativeIos } from '../native/mortakizNativeBridge';
+import { isNativeIos, triggerIosHaptic } from '../native/mortakizNativeBridge';
 import { readAuthMaterialFromKeychain, saveAuthMaterialToKeychain } from '../storage/iosKeychainAuth';
 import {
+  flushPendingSqliteRelationalSync,
   initSqliteDatabase,
   loadStateFromSqlite,
   migrateLegacyStateIntoSqlite,
@@ -209,7 +210,7 @@ export function useMortakizStore() {
       iosSandboxBytes: 0,
       iosKeychainActive: nativeIos,
       iosDatabaseDir: 'Library/CapacitorDatabase (iOS App Sandbox)',
-      iosVaultFilesDir: 'Library/Application Support/mortakiz_vault',
+      iosVaultFilesDir: 'Documents/mortakiz_vault (iOS App Sandbox)',
     };
   });
 
@@ -424,21 +425,25 @@ export function useMortakizStore() {
 
       const runWrite = async (): Promise<boolean> => {
         try {
-          // Native iOS: Primary transactional persistence in internal SQLite + iOS App Sandbox Filesystem (independent of Safari)
+          // Native iOS: Instant atomic SQLite WAL commit + iOS App Sandbox Filesystem (independent of Safari)
           if (isNativeIos()) {
-            const sqlRes = await saveStateToSqliteTransactionally(nextState, cryptoKey);
+            const sqlRes = await saveStateToSqliteTransactionally(nextState, cryptoKey, {
+              deferRelationalSync: true,
+            });
             if (!sqlRes.ok) {
               setHealth((h) => ({ ...h, ok: false, lastError: sqlRes.error || 'فشل الحفظ الآمن في SQLite' }));
               setSaveStatus('error');
               showToast(`⚠️ ${sqlRes.error || 'فشل الحفظ في قاعدة البيانات الداخلية'}`);
               return false;
             }
-            const [diag, baks] = await Promise.all([getStorageDiagnostics(), getLocalBackupsAsync()]);
-            applyDiagnosticsToHealth(diag, {
+            setHealth((h) => ({
+              ...h,
+              ok: true,
+              lastError: null,
               lastSavedAt: new Date().toISOString(),
               encryptedVaultActive: Boolean(cryptoKey),
-              backupsCount: baks.length,
-            });
+              sqliteActive: true,
+            }));
             setSaveStatus('saved');
             return true;
           }
@@ -502,21 +507,46 @@ export function useMortakizStore() {
     [applyDiagnosticsToHealth, health.autoSaveHalted, showToast]
   );
 
-  // Flush state cleanly when browser tab becomes hidden or page unloads (offline resilience)
+  // Flush state & relational SQLite tables cleanly when page hides or iOS moves app to background
   useEffect(() => {
     const flushNow = () => {
       if (mode === 'ready' && stateRef.current && keyRef.current) {
-        persistState(stateRef.current, keyRef.current).catch(() => {});
+        persistState(stateRef.current, keyRef.current)
+          .then(() => {
+            if (isNativeIos()) {
+              return flushPendingSqliteRelationalSync();
+            }
+            return true;
+          })
+          .catch(() => {});
+      }
+    };
+    const onIosLifecycle = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ state?: string }>).detail;
+      if (detail?.state === 'background') {
+        flushNow();
       }
     };
     window.addEventListener('pagehide', flushNow);
-    return () => window.removeEventListener('pagehide', flushNow);
+    window.addEventListener('mortakiz:ios-lifecycle', onIosLifecycle);
+    return () => {
+      window.removeEventListener('pagehide', flushNow);
+      window.removeEventListener('mortakiz:ios-lifecycle', onIosLifecycle);
+    };
   }, [mode, persistState]);
 
   const lockVault = useCallback(() => {
     if (stateRef.current && keyRef.current) {
-      persistState(stateRef.current, keyRef.current).catch(() => {});
+      persistState(stateRef.current, keyRef.current)
+        .then(() => {
+          if (isNativeIos()) {
+            return flushPendingSqliteRelationalSync();
+          }
+          return true;
+        })
+        .catch(() => {});
     }
+    triggerIosHaptic('medium');
     setActiveKey(null);
     keyRef.current = null;
     stateRef.current = null;
@@ -544,18 +574,32 @@ export function useMortakizStore() {
       }
     }, 10000);
 
-    const onVisibility = () => {
-      if (document.visibilityState === 'visible' && Date.now() - lastActivityRef.current >= timeoutMs) {
+    const checkElapsedLock = () => {
+      if (Date.now() - lastActivityRef.current >= timeoutMs) {
         lockVault();
         showToast('تم قفل التطبيق تلقائياً لحماية البيانات');
       }
     };
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        checkElapsedLock();
+      }
+    };
+    const onIosForeground = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ state?: string }>).detail;
+      if (detail?.state === 'foreground') {
+        checkElapsedLock();
+      }
+    };
     document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('mortakiz:ios-lifecycle', onIosForeground);
 
     return () => {
       events.forEach((ev) => window.removeEventListener(ev, bump));
       window.clearInterval(checker);
       document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('mortakiz:ios-lifecycle', onIosForeground);
     };
   }, [mode, autoLockMinutes, lockVault, showToast]);
 
@@ -2229,10 +2273,12 @@ export function useMortakizStore() {
         setStateInternal(decodedState);
         setMode('ready');
         lastActivityRef.current = Date.now();
+        triggerIosHaptic('success');
         await persistState(decodedState, key);
         await refreshBiometricStatus();
         return { ok: true };
       } catch {
+        triggerIosHaptic('error');
         return { ok: false, error: 'تعذر فك التشفير. تأكد من صحة كلمة المرور أو سلامة الخزنة.' };
       }
     },
@@ -2243,6 +2289,7 @@ export function useMortakizStore() {
     try {
       const bioRes = await verifyBiometricAndUnwrapVaultKey();
       if (!bioRes.ok || !bioRes.key) {
+        triggerIosHaptic('error');
         return { ok: false, error: bioRes.error || 'تعذر التحقق بالبصمة الحيوية' };
       }
       let decodedState: MortakizState | null = null;
@@ -2264,6 +2311,7 @@ export function useMortakizStore() {
       setStateInternal(decodedState);
       setMode('ready');
       lastActivityRef.current = Date.now();
+      triggerIosHaptic('success');
       await persistState(decodedState, bioRes.key);
       await refreshBiometricStatus();
       showToast('تم فتح الخزنة ببصمة الوجه / الإصبع بنجاح');

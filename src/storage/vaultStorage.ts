@@ -407,15 +407,38 @@ export async function idbDelete(storeName: IdbStoreName, key: string): Promise<b
 }
 
 export async function saveAppVersionHistory(entry: AppVersionEntry): Promise<boolean> {
+  if (isNativeIos()) {
+    const existing = await getAppVersionHistory();
+    const filtered = existing.filter((x) => x.version !== entry.version);
+    const next = [entry, ...filtered].slice(0, 20);
+    return sqliteSetMeta('app_versions_history_v1', JSON.stringify(next), false);
+  }
   return idbPut('app_versions', undefined, entry);
 }
 
 export async function getAppVersionHistory(): Promise<AppVersionEntry[]> {
+  if (isNativeIos()) {
+    const raw = await sqliteGetMeta('app_versions_history_v1');
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return (parsed as AppVersionEntry[]).sort((a, b) =>
+            (b.installedAt || '').localeCompare(a.installedAt || '')
+          );
+        }
+      } catch {
+        return [];
+      }
+    }
+    return [];
+  }
   const list = await idbGetAll<AppVersionEntry>('app_versions');
   return list.sort((a, b) => (b.installedAt || '').localeCompare(a.installedAt || ''));
 }
 
 export async function syncSearchAndAttachmentIndexes(state: MortakizState): Promise<void> {
+  if (isNativeIos()) return;
   const db = await openVaultDB();
   if (!db) return;
   try {
@@ -848,7 +871,7 @@ export async function getStorageDiagnostics(): Promise<{
     iosSandboxBytes: iosFileStats.totalBytes,
     iosKeychainActive: nativeIosActive,
     iosDatabaseDir: sandboxDiag?.databaseDirectory || 'Library/CapacitorDatabase (iOS App Sandbox)',
-    iosVaultFilesDir: sandboxDiag?.vaultFilesDirectory || 'Library/Application Support/mortakiz_vault',
+    iosVaultFilesDir: sandboxDiag?.vaultFilesDirectory || 'Documents/mortakiz_vault (iOS App Sandbox)',
   };
 }
 

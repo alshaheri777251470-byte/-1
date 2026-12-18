@@ -3,6 +3,7 @@ import { Download, ExternalLink, MapPin, Search } from 'lucide-react';
 import { btnOutlineClass, btnPrimaryClass, btnTealClass, DynamicExtraFieldsList, FieldWrapper, inputClass, SectionCard } from '../components/UIPrimitives';
 import { useSecurity } from '../context/SecurityContext';
 import { useOnlineStatus } from '../hooks/usePWAInstall';
+import { isNativeIos, openIosExternalUrl } from '../native/mortakizNativeBridge';
 import { MortakizState } from '../types/mortakiz';
 import { getTodayInfo, normalizeArabicSearch } from '../utils/dateAndId';
 import { downloadBlob, exportRowsToCsv, parseCoordinates } from '../utils/exporters';
@@ -171,6 +172,14 @@ export const MapsView: React.FC<{
                     href={`https://www.openstreetmap.org/?mlat=${parsedSelected.lat}&mlon=${parsedSelected.lng}#map=15/${parsedSelected.lat}/${parsedSelected.lng}`}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => {
+                      if (isNativeIos()) {
+                        e.preventDefault();
+                        openIosExternalUrl(
+                          `https://www.openstreetmap.org/?mlat=${parsedSelected.lat}&mlon=${parsedSelected.lng}#map=15/${parsedSelected.lat}/${parsedSelected.lng}`
+                        );
+                      }
+                    }}
                     className={btnTealClass}
                   >
                     <ExternalLink className="h-4 w-4" />

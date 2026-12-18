@@ -37,9 +37,15 @@
 	<string>يستخدم نظام مرتكز مكتبة الصور لاختيار مرفقات ووثائق الأرشيف وحفظها داخل مساحة التطبيق الخاصة.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>يستخدم نظام مرتكز الإذن لحفظ الصور أو التقارير المصدّرة عند طلبك فقط.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>يستخدم نظام مرتكز الموقع الجغرافي فقط عند طلبك تسجيل إحداثيات قرية أو مرفق داخل الخرائط.</string>
 	<key>UIFileSharingEnabled</key>
 	<false/>
+	<key>UISupportsDocumentBrowser</key>
+	<false/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>

@@ -1,6 +1,7 @@
 import { registerSW } from 'virtual:pwa-register';
 import { CURRENT_APP_VERSION } from '../data/initialState';
 import { isNativeIos } from '../native/mortakizNativeBridge';
+import { saveAppVersionHistory } from '../storage/vaultStorage';
 
 export { CURRENT_APP_VERSION };
 
@@ -165,8 +166,7 @@ export async function applyPendingUpdateSafely(
     }
 
     try {
-      const storage = await import('../storage/vaultStorage');
-      await storage.saveAppVersionHistory({
+      await saveAppVersionHistory({
         version: CURRENT_APP_VERSION,
         installedAt: new Date().toISOString(),
         previousVersion: currentStatus.previousVersion || undefined,

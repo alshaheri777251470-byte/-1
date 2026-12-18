@@ -66,20 +66,14 @@ open ios/App/App.xcworkspace
    - `Keychain Sharing` (إن رُغبت مشاركة مجموعات السلسلة لاحقاً) و`Data Protection` (`NSFileProtectionComplete`).
 6. أوصل الآيفون بكابل USB، اختر جهازك من قائمة الأجهزة في أعلى Xcode، ثم اضغط **Run (Cmd + R)** لبناء التطبيق وتثبيته مباشرة على جهازك.
 
-### الخطوة 4 (اختياري): تصدير ملف `.ipa` للتثبيت المحلي
-تم تجهيز القالب `/ios/App/ExportOptions.plist` (بدون أي Team ID أو أسرار مضمنة). للتصدير من سطر الأوامر بعد إضافة فريقك:
+### الخطوة 4: تصدير ملف `.ipa` (تلقائياً عبر GitHub Actions أو محلياً على Mac)
+- **البناء السحابي التلقائي لملف `.ipa` (بدون جهاز Mac)**: تم إضافة ملف سير العمل `/.github/workflows/build-ios-ipa.yml`؛ عند رفع المشروع إلى مستودع GitHub وتشغيل الـ Workflow يدوياً (`Actions > Build iOS IPA`) على خادم `macos-latest` سيتم توليد وتحميل ملف `Mortakiz-iOS-Sideloadable.ipa` جاهزاً للتثبيت على الآيفون عبر **Sideloadly** أو **AltStore** أو **Xcode** (أو `.ipa` موقّع عند إضافة شهادات التوقيع في Secrets).
+- **أو محلياً على Mac بأمر واحد**:
 ```bash
-xcodebuild -workspace ios/App/App.xcworkspace \
-  -scheme App \
-  -configuration Release \
-  -archivePath build/Mortakiz.xcarchive \
-  archive
-
-xcodebuild -exportArchive \
-  -archivePath build/Mortakiz.xcarchive \
-  -exportPath build/ipa \
-  -exportOptionsPlist ios/App/ExportOptions.plist
+chmod +x scripts/build-ios-ipa.sh
+./scripts/build-ios-ipa.sh
 ```
+*(أو `./scripts/build-ios-ipa.sh --signed` لتصدير `.ipa` موقّع عبر `/ios/App/ExportOptions.plist`)*.
 
 ---
 

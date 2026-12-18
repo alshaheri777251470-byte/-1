@@ -20,6 +20,8 @@ import {
 const sqliteConnection = new SQLiteConnection(CapacitorSQLite);
 let activeDb: SQLiteDBConnection | null = null;
 let initializedVersion = 0;
+let pendingRelationalTimer: number | null = null;
+let pendingRelationalJob: { state: MortakizState; key: CryptoKey | null } | null = null;
 
 export interface SqliteIntegrityReport {
   available: boolean;
@@ -78,6 +80,11 @@ async function getDbConnection(): Promise<SQLiteDBConnection | null> {
     }
 
     await db.open();
+    await db
+      .execute(
+        'PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA temp_store = MEMORY; PRAGMA cache_size = -16000; PRAGMA foreign_keys = ON;'
+      )
+      .catch(() => {});
     activeDb = db;
     return db;
   } catch (err) {
@@ -91,6 +98,11 @@ async function getDbConnection(): Promise<SQLiteDBConnection | null> {
         false
       );
       await db.open();
+      await db
+        .execute(
+          'PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA temp_store = MEMORY; PRAGMA cache_size = -16000; PRAGMA foreign_keys = ON;'
+        )
+        .catch(() => {});
       activeDb = db;
       return db;
     } catch (innerErr) {
@@ -113,6 +125,17 @@ export async function initSqliteDatabase(): Promise<{
       recoveredOpsCount: 0,
       error: 'SQLite الأصلي يعمل داخل تطبيق iOS المستقل',
     };
+  }
+
+  if (initializedVersion === SQLITE_SCHEMA_VERSION && activeDb) {
+    try {
+      const openRes = await activeDb.isDBOpen();
+      if (openRes.result) {
+        return { ok: true, schemaVersion: initializedVersion, recoveredOpsCount: 0 };
+      }
+    } catch {
+      // Fall through to full init
+    }
   }
 
   const db = await getDbConnection();
@@ -400,7 +423,8 @@ export async function readIosAttachmentByRef(
  */
 export async function saveStateToSqliteTransactionally(
   state: MortakizState,
-  key: CryptoKey | null
+  key: CryptoKey | null,
+  options?: { deferRelationalSync?: boolean }
 ): Promise<{ ok: boolean; error?: string }> {
   if (!isNativeIos()) {
     return { ok: false, error: 'Not running on native iOS' };
@@ -423,12 +447,12 @@ export async function saveStateToSqliteTransactionally(
   try {
     await db.run(
       'INSERT OR REPLACE INTO wal_pending_ops (op_id, started_at, module, action, payload_checksum, status) VALUES (?, ?, ?, ?, ?, ?);',
-      [opId, now, 'mortakiz_state', 'sync_all', checksum, 'in_progress']
+      [opId, now, 'mortakiz_state', options?.deferRelationalSync ? 'fast_commit' : 'sync_all', checksum, 'in_progress']
     );
 
     const vaultPayload = key ? await encryptStringWithKey(serialized, key) : serialized;
 
-    const setStatements: Array<{ statement: string; values?: unknown[] }> = [
+    const coreStatements: Array<{ statement: string; values?: unknown[] }> = [
       {
         statement:
           'INSERT OR REPLACE INTO app_meta (key, value_json, encrypted, updated_at) VALUES (?, ?, ?, ?);',
@@ -453,6 +477,31 @@ export async function saveStateToSqliteTransactionally(
         ],
       },
     ];
+
+    if (options?.deferRelationalSync) {
+      coreStatements.push({
+        statement: "UPDATE wal_pending_ops SET status = 'committed' WHERE op_id = ?;",
+        values: [opId],
+      });
+      await db.executeSet(coreStatements, true);
+      pendingRelationalJob = { state: compactState, key };
+      if (pendingRelationalTimer !== null) {
+        window.clearTimeout(pendingRelationalTimer);
+      }
+      pendingRelationalTimer = window.setTimeout(() => {
+        pendingRelationalTimer = null;
+        flushPendingSqliteRelationalSync().catch(() => {});
+      }, 900);
+      return { ok: true };
+    }
+
+    if (pendingRelationalTimer !== null) {
+      window.clearTimeout(pendingRelationalTimer);
+      pendingRelationalTimer = null;
+    }
+    pendingRelationalJob = null;
+
+    const setStatements: Array<{ statement: string; values?: unknown[] }> = [...coreStatements];
 
     // Helper to replace table contents atomically while keeping relational integrity
     const tablesToClear = [
@@ -1158,6 +1207,18 @@ export async function saveStateToSqliteTransactionally(
       error: err instanceof Error ? err.message : 'فشل المعاملة الآمنة في SQLite',
     };
   }
+}
+
+export async function flushPendingSqliteRelationalSync(): Promise<boolean> {
+  if (!isNativeIos() || !pendingRelationalJob) return true;
+  if (pendingRelationalTimer !== null) {
+    window.clearTimeout(pendingRelationalTimer);
+    pendingRelationalTimer = null;
+  }
+  const job = pendingRelationalJob;
+  pendingRelationalJob = null;
+  const res = await saveStateToSqliteTransactionally(job.state, job.key, { deferRelationalSync: false });
+  return res.ok;
 }
 
 export async function loadStateFromSqlite(key: CryptoKey | null): Promise<MortakizState | null> {

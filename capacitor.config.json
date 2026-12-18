@@ -3,12 +3,14 @@
   "appName": "نظام مرتكز",
   "webDir": "dist",
   "bundledWebRuntime": false,
+  "backgroundColor": "#0F2537",
   "ios": {
     "contentInset": "automatic",
     "allowsLinkPreview": false,
     "scrollEnabled": true,
-    "limitsNavigationsToAppBoundDomains": true,
-    "preferredContentMode": "mobile"
+    "limitsNavigationsToAppBoundDomains": false,
+    "preferredContentMode": "mobile",
+    "backgroundColor": "#0F2537"
   },
   "plugins": {
     "CapacitorSQLite": {

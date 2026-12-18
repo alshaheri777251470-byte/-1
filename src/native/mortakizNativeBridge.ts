@@ -10,10 +10,15 @@ export interface SandboxDiagnosticsResult {
   totalStorageBytes: number;
 }
 
+export type HapticStyle = 'light' | 'medium' | 'success' | 'warning' | 'error';
+
 export interface MortakizNativeVaultPluginInterface {
   setKeychainItem(options: { key: string; value: string }): Promise<{ ok: boolean }>;
   getKeychainItem(options: { key: string }): Promise<{ value: string | null }>;
   deleteKeychainItem(options: { key: string }): Promise<{ ok: boolean }>;
+  setNativePref(options: { key: string; value: string }): Promise<{ ok: boolean }>;
+  getNativePref(options: { key: string }): Promise<{ value: string | null }>;
+  deleteNativePref(options: { key: string }): Promise<{ ok: boolean }>;
   isBiometricAvailable(): Promise<{
     available: boolean;
     biometryType: 'faceID' | 'touchID' | 'opticID' | 'none';
@@ -25,6 +30,9 @@ export interface MortakizNativeVaultPluginInterface {
     relativePath: string;
     directory?: 'data' | 'documents';
   }): Promise<{ ok: boolean }>;
+  shareText(options: { text: string; title?: string }): Promise<{ ok: boolean }>;
+  triggerHaptic(options: { style?: HapticStyle }): Promise<{ ok: boolean }>;
+  openExternalUrl(options: { url: string }): Promise<{ ok: boolean }>;
 }
 
 export const MortakizNativeVault = registerPlugin<MortakizNativeVaultPluginInterface>('MortakizNativeVault');
@@ -48,4 +56,19 @@ export function isNativeIos(): boolean {
 export function getRuntimePlatformLabel(): 'ios-native' | 'android-native' | 'web-browser' {
   if (!isNativePlatform()) return 'web-browser';
   return Capacitor.getPlatform() === 'ios' ? 'ios-native' : 'android-native';
+}
+
+export function triggerIosHaptic(style: HapticStyle = 'light'): void {
+  if (!isNativeIos()) return;
+  MortakizNativeVault.triggerHaptic({ style }).catch(() => {});
+}
+
+export async function openIosExternalUrl(url: string): Promise<boolean> {
+  if (!isNativeIos()) return false;
+  try {
+    const res = await MortakizNativeVault.openExternalUrl({ url });
+    return Boolean(res?.ok);
+  } catch {
+    return false;
+  }
 }

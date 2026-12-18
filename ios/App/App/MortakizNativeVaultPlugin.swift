@@ -12,13 +12,50 @@ public class MortakizNativeVaultPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "setKeychainItem", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getKeychainItem", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "deleteKeychainItem", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setNativePref", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getNativePref", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "deleteNativePref", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "isBiometricAvailable", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "authenticateWithBiometrics", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getSandboxDiagnostics", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "shareFileFromSandbox", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "shareFileFromSandbox", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "shareText", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "triggerHaptic", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openExternalUrl", returnType: CAPPluginReturnPromise)
     ]
 
     private let keychainService = "com.mortakiz.uzlah.app.keychain"
+    private let prefsPrefix = "mortakiz_native_pref_"
+
+    override public func load() {
+        super.load()
+        hardenSandboxDirectories()
+    }
+
+    /// Ensures iOS hardware Data Protection (NSFileProtectionCompleteUnlessOpen) is enforced
+    /// on the private SQLite directory and internal vault file storage directory.
+    private func hardenSandboxDirectories() {
+        let fm = FileManager.default
+        let libraryDir = fm.urls(for: .libraryDirectory, in: .userDomainMask).first
+        let docsDir = fm.urls(for: .documentDirectory, in: .userDomainMask).first
+
+        let targets = [
+            libraryDir?.appendingPathComponent("CapacitorDatabase"),
+            docsDir?.appendingPathComponent("mortakiz_vault")
+        ].compactMap { $0 }
+
+        for dirUrl in targets {
+            if !fm.fileExists(atPath: dirUrl.path) {
+                try? fm.createDirectory(at: dirUrl, withIntermediateDirectories: true, attributes: [
+                    .protectionKey: FileProtectionType.completeUnlessOpen
+                ])
+            } else {
+                try? fm.setAttributes([
+                    .protectionKey: FileProtectionType.completeUnlessOpen
+                ], ofItemAtPath: dirUrl.path)
+            }
+        }
+    }
 
     @objc func setKeychainItem(_ call: CAPPluginCall) {
         guard let key = call.getString("key"), !key.isEmpty,
@@ -112,6 +149,37 @@ public class MortakizNativeVaultPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
+    @objc func setNativePref(_ call: CAPPluginCall) {
+        guard let key = call.getString("key"), !key.isEmpty,
+              let value = call.getString("value") else {
+            call.reject("Missing key or value")
+            return
+        }
+        UserDefaults.standard.set(value, forKey: prefsPrefix + key)
+        call.resolve(["ok": true])
+    }
+
+    @objc func getNativePref(_ call: CAPPluginCall) {
+        guard let key = call.getString("key"), !key.isEmpty else {
+            call.reject("Missing key")
+            return
+        }
+        if let value = UserDefaults.standard.string(forKey: prefsPrefix + key) {
+            call.resolve(["value": value])
+        } else {
+            call.resolve(["value": NSNull()])
+        }
+    }
+
+    @objc func deleteNativePref(_ call: CAPPluginCall) {
+        guard let key = call.getString("key"), !key.isEmpty else {
+            call.reject("Missing key")
+            return
+        }
+        UserDefaults.standard.removeObject(forKey: prefsPrefix + key)
+        call.resolve(["ok": true])
+    }
+
     @objc func isBiometricAvailable(_ call: CAPPluginCall) {
         let context = LAContext()
         var error: NSError?
@@ -165,10 +233,10 @@ public class MortakizNativeVaultPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func getSandboxDiagnostics(_ call: CAPPluginCall) {
+        hardenSandboxDirectories()
         let fm = FileManager.default
         let libraryDir = fm.urls(for: .libraryDirectory, in: .userDomainMask).first
         let docsDir = fm.urls(for: .documentDirectory, in: .userDomainMask).first
-        let appSupportDir = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
 
         let dbPath = libraryDir?.appendingPathComponent("CapacitorDatabase").path ?? ""
         let vaultFilesPath = docsDir?.appendingPathComponent("mortakiz_vault").path ?? ""
@@ -207,7 +275,6 @@ public class MortakizNativeVaultPlugin: CAPPlugin, CAPBridgedPlugin {
         case "applicationSupport":
             baseDir = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
         default:
-            // Capacitor Filesystem Directory.Data & Directory.Documents both reside in .documentDirectory on iOS
             baseDir = fm.urls(for: .documentDirectory, in: .userDomainMask).first
         }
 
@@ -235,6 +302,73 @@ public class MortakizNativeVaultPlugin: CAPPlugin, CAPBridgedPlugin {
             }
             rootVC.present(activityVC, animated: true) {
                 call.resolve(["ok": true])
+            }
+        }
+    }
+
+    @objc func shareText(_ call: CAPPluginCall) {
+        guard let text = call.getString("text"), !text.isEmpty else {
+            call.reject("Missing text")
+            return
+        }
+        let title = call.getString("title") ?? "نظام مرتكز"
+        DispatchQueue.main.async {
+            guard let rootVC = self.bridge?.viewController else {
+                call.reject("No active view controller")
+                return
+            }
+            let activityVC = UIActivityViewController(activityItems: [text], applicationActivities: nil)
+            activityVC.setValue(title, forKey: "subject")
+            if let popover = activityVC.popoverPresentationController {
+                popover.sourceView = rootVC.view
+                popover.sourceRect = CGRect(x: rootVC.view.bounds.midX, y: rootVC.view.bounds.midY, width: 1, height: 1)
+            }
+            rootVC.present(activityVC, animated: true) {
+                call.resolve(["ok": true])
+            }
+        }
+    }
+
+    @objc func triggerHaptic(_ call: CAPPluginCall) {
+        let style = call.getString("style") ?? "light"
+        DispatchQueue.main.async {
+            switch style {
+            case "success":
+                let gen = UINotificationFeedbackGenerator()
+                gen.prepare()
+                gen.notificationOccurred(.success)
+            case "warning":
+                let gen = UINotificationFeedbackGenerator()
+                gen.prepare()
+                gen.notificationOccurred(.warning)
+            case "error":
+                let gen = UINotificationFeedbackGenerator()
+                gen.prepare()
+                gen.notificationOccurred(.error)
+            case "medium":
+                let gen = UIImpactFeedbackGenerator(style: .medium)
+                gen.prepare()
+                gen.impactOccurred()
+            default:
+                let gen = UIImpactFeedbackGenerator(style: .light)
+                gen.prepare()
+                gen.impactOccurred()
+            }
+            call.resolve(["ok": true])
+        }
+    }
+
+    @objc func openExternalUrl(_ call: CAPPluginCall) {
+        guard let urlStr = call.getString("url"),
+              let url = URL(string: urlStr),
+              let scheme = url.scheme?.lowercased(),
+              scheme == "https" || scheme == "http" || scheme == "tel" || scheme == "mailto" else {
+            call.reject("رابط غير صالح")
+            return
+        }
+        DispatchQueue.main.async {
+            UIApplication.shared.open(url, options: [:]) { opened in
+                call.resolve(["ok": opened])
             }
         }
     }
